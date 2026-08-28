@@ -1,0 +1,1830 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+<title>SCOUP·STAN — Le journal</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#141F3D">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy-deep:#0E1730;
+  --navy:#141F3D;
+  --navy-light:#23305a;
+  --yellow:#F5C518;
+  --yellow-dark:#E0A800;
+  --bg:#F3F5FB;
+  --card:#FFFFFF;
+  --ink:#1B2340;
+  --muted:#6B7385;
+  --line:#E4E8F2;
+  --purple:#6C63D9;
+  --purple-dark:#4C42B0;
+  --green-ok:#3FAE68;
+  --red:#D9636B;
+  --shadow: 0 6px 20px rgba(20,31,61,0.08);
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'Nunito',sans-serif;
+  min-height:100vh;
+}
+h1,h2,h3,h4{font-family:'Fredoka',sans-serif;margin:0;}
+a{color:inherit;text-decoration:none;}
+button{font-family:inherit;}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px;}
+img{max-width:100%;display:block;}
+
+/* ---------- HEADER ---------- */
+header{background:var(--navy);position:sticky;top:0;z-index:200;box-shadow:0 2px 12px rgba(0,0,0,0.15);}
+.header-inner{max-width:1080px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:18px;}
+.logo{display:flex;align-items:center;gap:2px;cursor:pointer;flex-shrink:0;}
+.logo-text{font-family:'Fredoka',sans-serif;font-weight:700;font-size:1.35rem;color:#fff;letter-spacing:0.3px;}
+.logo-text .dash{color:var(--yellow);}
+nav.main-nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1;}
+nav.main-nav::-webkit-scrollbar{display:none;}
+nav.main-nav button{
+  background:none;border:none;color:#C8D0EA;font-size:0.86rem;font-weight:700;
+  padding:9px 12px;border-radius:8px;cursor:pointer;white-space:nowrap;transition:.15s;
+}
+nav.main-nav button:hover{color:#fff;background:rgba(255,255,255,0.08);}
+nav.main-nav button.active{color:var(--navy);background:var(--yellow);}
+.header-actions{display:flex;align-items:center;gap:8px;flex-shrink:0;}
+.icon-btn{
+  width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,0.08);border:none;
+  color:#fff;font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;
+}
+.icon-btn:hover{background:rgba(255,255,255,0.16);}
+.avatar-btn{
+  width:36px;height:36px;border-radius:50%;background:var(--yellow);color:var(--navy-deep);
+  border:none;font-weight:700;cursor:pointer;font-size:0.85rem;display:flex;align-items:center;justify-content:center;
+}
+.search-row{display:none;padding:10px 20px;background:var(--navy-light);gap:8px;}
+.search-row.open{display:flex;}
+.search-row input{flex:1;border:none;border-radius:8px;padding:9px 12px;font-family:inherit;font-size:0.9rem;}
+.search-row button{background:var(--yellow);border:none;border-radius:8px;padding:9px 14px;font-weight:700;cursor:pointer;}
+
+/* ---------- BREADCRUMB ---------- */
+.crumbs{max-width:1080px;margin:0 auto;padding:14px 20px 0;font-size:0.8rem;color:var(--muted);font-weight:700;}
+.crumbs button{background:none;border:none;color:var(--muted);cursor:pointer;font-weight:700;font-size:0.8rem;padding:0;}
+.crumbs button:hover{color:var(--purple);}
+
+/* ---------- HERO (à la une) ---------- */
+.hero{
+  background:radial-gradient(ellipse at 75% 30%, rgba(108,99,217,0.35), transparent 60%), linear-gradient(135deg, var(--navy-deep), var(--navy) 70%);
+  border-radius:20px;padding:32px;margin:20px auto 0;max-width:1080px;color:#fff;
+  display:flex;gap:24px;align-items:center;flex-wrap:wrap;overflow:hidden;position:relative;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:6px;background:var(--yellow);color:var(--navy-deep);
+  font-weight:800;font-size:0.72rem;letter-spacing:1px;text-transform:uppercase;padding:5px 12px;border-radius:999px;margin-bottom:14px;
+}
+.hero-text{flex:1;min-width:260px;}
+.hero-text h1{font-size:1.9rem;line-height:1.15;margin-bottom:10px;}
+.hero-text p{color:#B9C1E0;font-size:0.98rem;margin-bottom:16px;max-width:48ch;}
+.hero-author{display:flex;align-items:center;gap:8px;margin-bottom:18px;font-size:0.88rem;color:#D8DDF3;}
+.hero-author .mini-avatar{width:26px;height:26px;border-radius:50%;}
+.hero-cta{
+  background:var(--yellow);color:var(--navy-deep);font-weight:800;border:none;border-radius:10px;
+  padding:12px 22px;font-size:0.92rem;cursor:pointer;
+}
+.hero-visual{
+  flex:0 0 auto;width:260px;height:170px;border-radius:14px;
+  display:flex;align-items:center;justify-content:center;font-size:4.2rem;
+  background-size:cover;background-position:center;
+}
+
+/* ---------- SECTIONS ---------- */
+section.block{max-width:1080px;margin:34px auto 0;padding:0 20px;}
+.block-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px;}
+.block-head h2{font-size:1.15rem;text-transform:uppercase;letter-spacing:0.5px;color:var(--navy);}
+.block-head .see-all{font-size:0.82rem;font-weight:700;color:var(--purple);cursor:pointer;background:none;border:none;}
+
+/* rubriques grid */
+.rubriques-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;}
+.rubrique-tile{
+  border:none;border-radius:14px;padding:16px 8px;color:#fff;font-weight:700;font-size:0.82rem;
+  cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;box-shadow:var(--shadow);
+}
+.rubrique-tile .emoji{font-size:1.5rem;}
+
+/* article cards */
+.cards-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+.article-card{
+  background:var(--card);border-radius:14px;overflow:hidden;box-shadow:var(--shadow);cursor:pointer;
+  transition:transform .15s;display:flex;flex-direction:column;
+}
+.article-card:hover{transform:translateY(-3px);}
+.card-cover{
+  height:110px;display:flex;align-items:center;justify-content:center;font-size:2.4rem;color:#fff;
+  background-size:cover;background-position:center;
+}
+.card-body{padding:12px 14px 16px;}
+.card-tag{display:inline-block;font-size:0.68rem;font-weight:800;text-transform:uppercase;letter-spacing:0.4px;margin-bottom:6px;}
+.card-body h3{font-size:0.95rem;line-height:1.3;margin-bottom:6px;}
+.card-meta{font-size:0.74rem;color:var(--muted);font-weight:700;}
+
+/* mini rows for savais-tu / quiz-of-week */
+.mini-row-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.mini-box{background:var(--card);border-radius:14px;padding:16px;box-shadow:var(--shadow);}
+.mini-box h4{font-size:0.85rem;text-transform:uppercase;color:var(--muted);letter-spacing:0.5px;margin-bottom:10px;}
+.quiz-promo{background:linear-gradient(135deg,var(--purple),var(--purple-dark));color:#fff;border-radius:14px;padding:18px;box-shadow:var(--shadow);}
+.quiz-promo .qmini{font-size:0.72rem;text-transform:uppercase;opacity:0.85;font-weight:800;margin-bottom:4px;}
+.quiz-promo h3{font-size:1.05rem;margin-bottom:10px;}
+.quiz-promo button{background:var(--yellow);color:var(--navy-deep);border:none;border-radius:8px;padding:9px 16px;font-weight:800;cursor:pointer;margin-top:8px;}
+.fact-box{background:linear-gradient(135deg,#FCEEDB,#FBE0C4);border-radius:14px;padding:16px;box-shadow:var(--shadow);}
+.fact-box .femoji{font-size:1.8rem;margin-bottom:6px;}
+.fact-box p{font-size:0.92rem;font-weight:700;color:var(--navy);}
+
+/* journalists strip */
+.journ-strip{display:flex;gap:18px;flex-wrap:wrap;}
+.journ-mini{text-align:center;cursor:pointer;width:78px;}
+.journ-mini .av{width:58px;height:58px;border-radius:50%;margin:0 auto 6px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;color:#fff;font-weight:700;border:3px solid #fff;box-shadow:var(--shadow);}
+.journ-mini .jname{font-size:0.78rem;font-weight:800;}
+.journ-mini .jrole{font-size:0.66rem;color:var(--muted);}
+
+/* magazine box */
+.mag-box{background:linear-gradient(135deg,#2C2A6B,#1B1949);color:#fff;border-radius:14px;padding:16px;box-shadow:var(--shadow);}
+.mag-box .mtag{font-size:0.68rem;color:var(--yellow);font-weight:800;text-transform:uppercase;letter-spacing:1px;}
+.mag-box h4{font-size:0.95rem;margin:6px 0 10px;}
+.mag-box button{background:var(--yellow);color:var(--navy-deep);border:none;border-radius:8px;padding:8px 14px;font-weight:800;font-size:0.78rem;cursor:pointer;}
+
+/* ---------- FILTER BAR ---------- */
+.filter-bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px;}
+.filter-bar select, .filter-bar input{
+  border:1px solid var(--line);border-radius:9px;padding:9px 12px;font-family:inherit;font-size:0.85rem;background:#fff;
+}
+
+/* article list rows */
+.list-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+.empty-msg{text-align:center;color:var(--muted);padding:50px 20px;font-weight:700;}
+.pager{display:flex;justify-content:center;gap:6px;margin-top:22px;}
+.pager button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 12px;cursor:pointer;font-weight:700;font-size:0.82rem;}
+.pager button.active{background:var(--navy);color:#fff;border-color:var(--navy);}
+
+/* ---------- RUBRIQUE BANNER ---------- */
+.rubrique-banner{
+  border-radius:18px;padding:30px 26px;color:#fff;margin:20px auto 0;max-width:1080px;
+  display:flex;align-items:center;gap:16px;
+}
+.rubrique-banner .rbemoji{font-size:2.6rem;}
+.rubrique-banner h1{font-size:1.6rem;}
+.rubrique-banner p{opacity:0.9;font-size:0.9rem;margin-top:4px;}
+
+/* ---------- ARTICLE VIEW ---------- */
+.article-layout{display:grid;grid-template-columns:220px 1fr 260px;gap:24px;max-width:1080px;margin:20px auto 60px;padding:0 20px;align-items:start;}
+.author-card{background:var(--card);border-radius:14px;padding:18px;box-shadow:var(--shadow);text-align:center;position:sticky;top:80px;}
+.author-card .av{width:64px;height:64px;border-radius:50%;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-size:1.6rem;color:#fff;font-weight:700;}
+.author-card h4{font-size:0.95rem;}
+.author-card p{font-size:0.76rem;color:var(--muted);margin:4px 0 12px;}
+.author-card button{width:100%;background:var(--green-ok);color:#fff;border:none;border-radius:8px;padding:9px;font-weight:700;font-size:0.8rem;cursor:pointer;margin-bottom:8px;}
+.share-row{display:flex;gap:8px;justify-content:center;margin-top:8px;}
+.share-row span{width:32px;height:32px;border-radius:50%;background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:0.85rem;}
+
+.article-main{background:var(--card);border-radius:16px;padding:28px;box-shadow:var(--shadow);}
+.article-main .card-tag{margin-bottom:10px;}
+.article-main h1{font-size:1.7rem;line-height:1.2;margin-bottom:8px;}
+.article-main .ameta{font-size:0.8rem;color:var(--muted);font-weight:700;margin-bottom:16px;}
+.article-main .cover{height:260px;border-radius:12px;margin-bottom:18px;display:flex;align-items:center;justify-content:center;font-size:4rem;color:#fff;background-size:cover;background-position:center;}
+.article-content{font-size:1.02rem;line-height:1.75;white-space:pre-wrap;color:var(--ink);}
+
+.aside-title{font-size:0.8rem;font-weight:800;text-transform:uppercase;color:var(--muted);margin-bottom:12px;}
+.mini-card{display:flex;gap:10px;background:var(--card);border-radius:12px;padding:10px;box-shadow:var(--shadow);margin-bottom:10px;cursor:pointer;align-items:center;}
+.mini-card .mcover{width:52px;height:52px;border-radius:8px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:1.3rem;color:#fff;}
+.mini-card .mtitle{font-size:0.82rem;font-weight:700;line-height:1.25;}
+.mini-card .mtag2{font-size:0.66rem;color:var(--muted);font-weight:700;}
+
+/* ---------- JOURNALISTS ---------- */
+.journ-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;}
+.journ-card{background:var(--card);border-radius:14px;padding:20px;text-align:center;box-shadow:var(--shadow);cursor:pointer;}
+.journ-card .av{width:76px;height:76px;border-radius:50%;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:1.9rem;color:#fff;font-weight:700;}
+.journ-card h3{font-size:1rem;}
+.journ-card .jspec{font-size:0.78rem;color:var(--muted);margin-top:2px;}
+
+.profile-layout{display:grid;grid-template-columns:260px 1fr;gap:24px;max-width:1080px;margin:20px auto 60px;padding:0 20px;align-items:start;}
+.profile-card{background:var(--card);border-radius:16px;padding:24px;text-align:center;box-shadow:var(--shadow);position:sticky;top:80px;}
+.profile-card .av{width:96px;height:96px;border-radius:50%;margin:0 auto 14px;display:flex;align-items:center;justify-content:center;font-size:2.3rem;color:#fff;font-weight:700;}
+.profile-card h2{font-size:1.25rem;}
+.profile-card .jspec{color:var(--muted);font-size:0.85rem;margin:4px 0 12px;}
+.profile-card p{font-size:0.88rem;line-height:1.5;color:var(--ink);}
+
+/* ---------- QUIZ ---------- */
+.quiz-layout{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;max-width:1080px;margin:20px auto 60px;padding:0 20px;align-items:start;}
+.quiz-hero{background:linear-gradient(135deg,var(--purple),var(--purple-dark));border-radius:18px;padding:30px;color:#fff;}
+.quiz-hero .qtag{font-size:0.72rem;text-transform:uppercase;letter-spacing:1px;opacity:0.85;font-weight:800;}
+.quiz-hero h2{font-size:1.4rem;margin:8px 0 10px;}
+.quiz-hero p{opacity:0.9;font-size:0.92rem;margin-bottom:18px;}
+.quiz-hero button{background:var(--yellow);color:var(--navy-deep);border:none;border-radius:10px;padding:11px 20px;font-weight:800;cursor:pointer;}
+.quiz-list-box{background:var(--card);border-radius:16px;padding:18px;box-shadow:var(--shadow);}
+.quiz-row{display:flex;justify-content:space-between;align-items:center;padding:12px 4px;border-bottom:1px solid var(--line);}
+.quiz-row:last-child{border-bottom:none;}
+.diff-pill{font-size:0.68rem;font-weight:800;padding:3px 9px;border-radius:999px;}
+.diff-facile{background:#DDF3E3;color:var(--green-ok);}
+.diff-moyen{background:#FCEBC7;color:#B4820F;}
+.diff-difficile{background:#FBDCDF;color:var(--red);}
+.play-btn{background:none;border:1px solid var(--purple);color:var(--purple);font-weight:800;font-size:0.75rem;border-radius:8px;padding:6px 12px;cursor:pointer;}
+
+.quiz-play{background:var(--card);border-radius:18px;padding:26px;max-width:640px;margin:20px auto 60px;box-shadow:var(--shadow);}
+.quiz-progress{font-size:0.78rem;color:var(--muted);font-weight:700;margin-bottom:8px;}
+.quiz-q{font-size:1.2rem;margin-bottom:18px;}
+.quiz-opt{display:block;width:100%;text-align:left;background:var(--bg);border:2px solid transparent;border-radius:10px;padding:12px 14px;margin-bottom:10px;cursor:pointer;font-size:0.94rem;font-weight:700;}
+.quiz-opt.correct{background:#DDF3E3;border-color:var(--green-ok);}
+.quiz-opt.wrong{background:#FBDCDF;border-color:var(--red);}
+.quiz-result{text-align:center;padding:20px 0;}
+.quiz-result .score{font-size:2.4rem;font-family:'Fredoka',sans-serif;color:var(--purple);}
+
+/* ---------- MAGAZINE ---------- */
+.mag-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;}
+.mag-cover{
+  border-radius:14px;aspect-ratio:3/4;color:#fff;display:flex;flex-direction:column;justify-content:space-between;
+  padding:16px;box-shadow:var(--shadow);cursor:pointer;
+}
+.mag-cover .mlogo{font-weight:800;font-family:'Fredoka',sans-serif;font-size:1rem;}
+.mag-cover .memoji{font-size:2.6rem;text-align:center;}
+.mag-cover .mdate{font-size:0.72rem;opacity:0.85;font-weight:700;}
+
+/* ---------- LOGIN / ACCOUNT ---------- */
+.overlay{position:fixed;inset:0;background:rgba(14,23,48,0.6);z-index:500;display:flex;align-items:center;justify-content:center;padding:20px;}
+.modal{background:#fff;border-radius:18px;padding:28px;max-width:360px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,0.3);}
+.modal h3{font-size:1.2rem;margin-bottom:6px;}
+.modal p.sub{font-size:0.82rem;color:var(--muted);margin-bottom:18px;}
+.modal label{display:block;font-size:0.72rem;font-weight:800;text-transform:uppercase;color:var(--muted);margin:12px 0 5px;}
+.modal input{width:100%;border:1px solid var(--line);border-radius:9px;padding:10px 12px;font-family:inherit;font-size:0.92rem;}
+.modal .modal-actions{display:flex;gap:10px;margin-top:20px;}
+.btn{border:none;border-radius:9px;padding:10px 16px;font-weight:800;cursor:pointer;font-size:0.85rem;}
+.btn-primary{background:var(--navy);color:#fff;flex:1;}
+.btn-ghost{background:var(--bg);color:var(--ink);}
+.account-badge{background:var(--yellow);color:var(--navy-deep);font-size:0.62rem;font-weight:800;padding:2px 7px;border-radius:999px;margin-left:4px;}
+.account-panel{position:absolute;right:20px;top:60px;background:#fff;border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,0.18);padding:16px;width:220px;z-index:250;}
+.account-panel p{font-size:0.85rem;margin-bottom:10px;font-weight:700;}
+.account-panel button{width:100%;margin-bottom:8px;}
+
+/* ---------- ADMIN ---------- */
+.admin-wrap{max-width:1080px;margin:20px auto 60px;padding:0 20px;}
+.admin-tabs{display:flex;gap:6px;margin-bottom:20px;flex-wrap:wrap;}
+.admin-tabs button{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:700;font-size:0.82rem;cursor:pointer;}
+.admin-tabs button.active{background:var(--navy);color:#fff;border-color:var(--navy);}
+.admin-section{background:#fff;border-radius:16px;padding:24px;box-shadow:var(--shadow);}
+.admin-section h3{margin-bottom:16px;}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.form-grid .full{grid-column:1/-1;}
+.form-grid label{display:block;font-size:0.72rem;font-weight:800;text-transform:uppercase;color:var(--muted);margin-bottom:5px;}
+.form-grid input, .form-grid select, .form-grid textarea{
+  width:100%;border:1px solid var(--line);border-radius:9px;padding:9px 11px;font-family:inherit;font-size:0.88rem;
+}
+.form-grid textarea{min-height:100px;}
+.admin-item-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);}
+.admin-item-row:last-child{border-bottom:none;}
+.admin-item-actions button{font-size:0.72rem;padding:5px 10px;border-radius:7px;border:1px solid var(--line);background:#fff;cursor:pointer;margin-left:6px;}
+.io-note{font-size:0.78rem;color:var(--muted);line-height:1.6;background:var(--bg);padding:14px;border-radius:10px;margin-top:20px;}
+textarea.io-box{width:100%;min-height:100px;font-family:monospace;font-size:0.72rem;margin-top:8px;border:1px solid var(--line);border-radius:8px;padding:8px;}
+.qbuild-question{background:var(--bg);border-radius:10px;padding:12px;margin-bottom:10px;}
+.qbuild-question input{margin-bottom:6px;}
+
+footer{text-align:center;padding:30px 20px;color:var(--muted);font-size:0.78rem;}
+.hidden{display:none !important;}
+
+@media(max-width:900px){
+  .rubriques-grid{grid-template-columns:repeat(3,1fr);}
+  .cards-grid, .list-grid{grid-template-columns:repeat(2,1fr);}
+  .mini-row-grid{grid-template-columns:1fr;}
+  .article-layout{grid-template-columns:1fr;}
+  .author-card{position:static;}
+  .profile-layout{grid-template-columns:1fr;}
+  .profile-card{position:static;}
+  .quiz-layout{grid-template-columns:1fr;}
+  .journ-grid{grid-template-columns:repeat(2,1fr);}
+  .mag-grid{grid-template-columns:repeat(2,1fr);}
+  .hero{padding:22px;}
+  .hero-visual{width:100%;height:140px;}
+  .form-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo" onclick="goHome()">
+      <span class="logo-text">SCOUP<span class="dash">·</span>STAN</span>
+    </div>
+    <nav class="main-nav" id="main-nav"></nav>
+    <div class="header-actions">
+      <button class="icon-btn" onclick="toggleSearch()">🔎</button>
+      <button class="avatar-btn" id="avatar-btn" onclick="toggleAccountPanel()">?</button>
+    </div>
+  </div>
+  <div class="search-row" id="search-row">
+    <input type="text" id="search-input" placeholder="Chercher un article…" onkeydown="if(event.key==='Enter')runSearch()">
+    <button onclick="runSearch()">Chercher</button>
+  </div>
+</header>
+
+<div id="account-panel-holder"></div>
+<div id="crumbs" class="crumbs hidden"></div>
+<div id="app"></div>
+
+<footer>SCOUP·STAN — le journal fait par l'équipe · <span id="art-count">0</span> reportages publiés</footer>
+
+<script>
+/* ============================================================
+   SEED_DATA_START
+   Toutes les données de départ (journalistes, articles, quiz,
+   magazines, "le savais-tu ?"). Pour publier de nouveaux
+   contenus pour tout le monde : édite ici, ou colle le JSON
+   exporté depuis le panneau Admin > Export, puis redéploie.
+   ============================================================ */
+const SEED_DATA = {
+  journalists: [
+    {id:"j-enzo", name:"Enzo", role:"Rédacteur en chef", cat:"societe", color:"#4E93D9", image:"", bio:"Enzo dirige l'équipe, choisit les sujets et veille à la qualité de chaque article. Curieux et déterminé, il pose toujours les bonnes questions."}
+  ],
+  articles: [
+    {
+      id:"a-volcans", title:"Pourquoi les volcans explosent-ils ?", cat:"sciences", journalistId:"j-enzo",
+      excerpt:"Sous nos pieds, la Terre est loin d'être tranquille…",
+      content:"Sous nos pieds, la Terre est loin d'être tranquille. Les volcans sont comme des grandes soupapes qui libèrent la pression. Mais comment cela se passe-t-il réellement ? On t'explique tout !\n\nIl y a du feu sous nos pieds\n\nLa Terre est composée de plusieurs couches. Sous la croûte terrestre, il y a du magma, une sorte de roche en fusion. Quand la pression devient trop forte, le magma remonte et jaillit : c'est l'éruption !",
+      image:"", featured:true, date:"2026-05-11"
+    },
+    {
+      id:"a-poulpe", title:"Les incroyables pouvoirs du poulpe", cat:"animaux", journalistId:"j-enzo",
+      excerpt:"Le poulpe a trois cœurs et peut changer de couleur en un instant.",
+      content:"Le poulpe est l'un des animaux les plus étonnants de l'océan. Il a trois cœurs, du sang bleu, et peut changer de couleur et de texture pour se camoufler en une fraction de seconde. Certains poulpes savent même ouvrir des bocaux !",
+      image:"", featured:false, date:"2026-05-10"
+    },
+    {
+      id:"a-mars", title:"Peut-on vivre sur Mars ?", cat:"sciences", journalistId:"j-enzo",
+      excerpt:"La planète rouge fascine les scientifiques depuis longtemps.",
+      content:"Mars est froide, son air est irrespirable, et il n'y a presque pas d'eau liquide en surface. Pourtant, des scientifiques imaginent déjà des bases habitées, protégées sous des dômes, pour un jour y envoyer des humains.",
+      image:"", featured:false, date:"2026-05-09"
+    },
+    {
+      id:"a-trounoir", title:"Comment fonctionne un trou noir ?", cat:"sciences", journalistId:"j-enzo",
+      excerpt:"Un trou noir avale tout, même la lumière !",
+      content:"Un trou noir, c'est une région de l'espace où la gravité est si forte que rien ne peut s'en échapper, pas même la lumière. Il se forme quand une étoile très massive s'effondre sur elle-même en fin de vie. On ne peut pas le voir directement, mais on repère son effet sur les étoiles autour de lui.",
+      image:"", featured:false, date:"2026-05-07"
+    },
+    {
+      id:"a-crocodile", title:"Le crocodile, un survivant préhistorique", cat:"animaux", journalistId:"j-enzo",
+      excerpt:"Les crocodiles existent depuis plus de 200 millions d'années.",
+      content:"Le crocodile a connu l'époque des dinosaures... et il est toujours là ! Grâce à sa peau blindée, sa puissante mâchoire et sa capacité à rester immobile de longues heures, ce chasseur redoutable n'a presque pas changé depuis des millions d'années.",
+      image:"", featured:false, date:"2026-05-06"
+    },
+    {
+      id:"a-chat-ronronne", title:"Pourquoi les chats ronronnent-ils ?", cat:"animaux", journalistId:"j-enzo",
+      excerpt:"Le ronronnement n'est pas toujours un signe de bonheur.",
+      content:"On pense souvent que le chat ronronne uniquement quand il est content. En réalité, il peut aussi ronronner quand il a peur ou qu'il est blessé : ce son l'aiderait à se calmer et même à guérir plus vite, grâce aux vibrations qu'il produit.",
+      image:"", featured:false, date:"2026-05-05"
+    },
+    {
+      id:"a-revolution", title:"La Révolution française expliquée", cat:"histoire", journalistId:"j-enzo",
+      excerpt:"En 1789, la France a basculé dans une nouvelle époque.",
+      content:"En 1789, le peuple français, fatigué des injustices et de la faim, s'est révolté contre le roi. C'est le début de la Révolution française. Elle a mené à la fin de la monarchie absolue et à la déclaration des droits de l'Homme, qui dit que tous les citoyens sont égaux.",
+      image:"", featured:false, date:"2026-05-09"
+    },
+    {
+      id:"a-pyramides", title:"Les pyramides d'Égypte, un mystère vieux de 4500 ans", cat:"histoire", journalistId:"j-enzo",
+      excerpt:"Comment des blocs de pierre géants ont-ils été empilés sans machines ?",
+      content:"Les pyramides d'Égypte ont été construites il y a environ 4500 ans pour servir de tombeaux aux pharaons. Des milliers d'ouvriers ont taillé et déplacé d'énormes blocs de pierre à l'aide de rampes, de cordes et de traîneaux en bois. Un travail titanesque encore admiré aujourd'hui !",
+      image:"", featured:false, date:"2026-05-04"
+    },
+    {
+      id:"a-chevaliers", title:"Qui étaient les chevaliers du Moyen Âge ?", cat:"histoire", journalistId:"j-enzo",
+      excerpt:"Armure, épée et code d'honneur : le quotidien d'un chevalier.",
+      content:"Au Moyen Âge, les chevaliers étaient des guerriers à cheval qui servaient un seigneur. Ils suivaient un code d'honneur appelé la chevalerie : protéger les faibles, être loyal et courageux. Ils s'entraînaient dès l'enfance au combat et aux tournois.",
+      image:"", featured:false, date:"2026-05-03"
+    },
+    {
+      id:"a-mbappe", title:"Kylian Mbappé, un héros du sport", cat:"sport", journalistId:"j-enzo",
+      excerpt:"De Bondy aux plus grands stades du monde.",
+      content:"Kylian Mbappé est devenu l'un des footballeurs les plus rapides et les plus admirés au monde. Champion du monde à seulement 19 ans, il inspire de nombreux jeunes joueurs par son travail et sa vitesse impressionnante sur le terrain.",
+      image:"", featured:false, date:"2026-05-08"
+    },
+    {
+      id:"a-jo", title:"Les Jeux Olympiques, une histoire vieille de 3000 ans", cat:"sport", journalistId:"j-enzo",
+      excerpt:"Tout a commencé en Grèce antique, à Olympie.",
+      content:"Les premiers Jeux Olympiques ont eu lieu en Grèce il y a environ 3000 ans, en l'honneur du dieu Zeus. Aujourd'hui, les athlètes du monde entier se retrouvent tous les quatre ans pour concourir dans l'esprit du dépassement de soi et du fair-play.",
+      image:"", featured:false, date:"2026-05-02"
+    },
+    {
+      id:"a-foot-populaire", title:"Le foot, le sport le plus populaire au monde", cat:"sport", journalistId:"j-enzo",
+      excerpt:"Plus de 4 milliards de personnes s'intéressent au football.",
+      content:"Il suffit d'un ballon et d'un peu d'espace pour jouer au foot, ce qui en fait le sport le plus pratiqué au monde. Des rues de Rio aux cours d'école, ce jeu simple rassemble des millions de passionnés autour de la même émotion.",
+      image:"", featured:false, date:"2026-05-01"
+    },
+    {
+      id:"a-tourdumonde", title:"Le tour du monde en 80 jours", cat:"monde", journalistId:"j-enzo",
+      excerpt:"Le pari fou d'un roman devenu culte.",
+      content:"Dans le roman de Jules Verne, Phileas Fogg parie qu'il peut faire le tour du monde en seulement 80 jours, en bateau, en train et même en éléphant ! Une aventure incroyable qui donne encore envie de voyager aujourd'hui.",
+      image:"", featured:false, date:"2026-05-07"
+    },
+    {
+      id:"a-japon", title:"Le Japon, entre tradition et modernité", cat:"monde", journalistId:"j-enzo",
+      excerpt:"Temples anciens et robots dernier cri se côtoient au Japon.",
+      content:"Au Japon, il n'est pas rare de croiser un temple vieux de plusieurs siècles juste à côté d'un immeuble ultramoderne. Ce pays sait mélanger ses traditions, comme les cérémonies du thé, avec des technologies parmi les plus avancées du monde.",
+      image:"", featured:false, date:"2026-05-06"
+    },
+    {
+      id:"a-fuseaux", title:"Pourquoi il fait nuit chez nous quand il fait jour ailleurs ?", cat:"monde", journalistId:"j-enzo",
+      excerpt:"La Terre tourne sur elle-même en 24 heures.",
+      content:"La Terre tourne sur elle-même comme une toupie. La partie qui fait face au Soleil vit le jour, pendant que l'autre partie est plongée dans la nuit. C'est pour cela qu'il peut faire nuit en France alors qu'il fait grand jour au Japon !",
+      image:"", featured:false, date:"2026-05-05"
+    },
+    {
+      id:"a-ia", title:"L'intelligence artificielle, c'est quoi ?", cat:"techno", journalistId:"j-enzo",
+      excerpt:"Des ordinateurs capables d'apprendre, ça existe vraiment.",
+      content:"L'intelligence artificielle, c'est la capacité d'un ordinateur à apprendre à partir d'exemples, un peu comme un enfant apprend à reconnaître un chat en en voyant plusieurs. Elle est utilisée pour traduire des langues, reconnaître des visages ou même aider les médecins.",
+      image:"", featured:false, date:"2026-05-06"
+    },
+    {
+      id:"a-smartphone", title:"Comment fonctionne un smartphone ?", cat:"techno", journalistId:"j-enzo",
+      excerpt:"Un petit ordinateur puissant tient dans ta poche.",
+      content:"Un smartphone contient un minuscule ordinateur, une antenne pour capter les réseaux, et des capteurs (appareil photo, GPS...). Toutes ces pièces travaillent ensemble pour t'aider à appeler, jouer ou faire des recherches en quelques secondes.",
+      image:"", featured:false, date:"2026-05-04"
+    },
+    {
+      id:"a-robots", title:"Les robots vont-ils remplacer les humains ?", cat:"techno", journalistId:"j-enzo",
+      excerpt:"Certains métiers changent déjà à cause des robots.",
+      content:"Les robots sont déjà très utiles dans les usines ou pour explorer l'espace. Mais ils ne savent pas être créatifs, avoir de l'empathie ou prendre des décisions difficiles comme un humain. Ils sont surtout de bons outils pour nous aider, pas pour nous remplacer.",
+      image:"", featured:false, date:"2026-05-03"
+    },
+    {
+      id:"a-planete-quotidien", title:"Protéger la planète au quotidien", cat:"planete", journalistId:"j-enzo",
+      excerpt:"De petits gestes qui font une grande différence.",
+      content:"Éteindre la lumière en sortant d'une pièce, trier ses déchets, marcher plutôt que prendre la voiture pour un petit trajet : ce sont de petits gestes simples, mais si tout le monde les fait, l'effet sur la planète devient énorme.",
+      image:"", featured:false, date:"2026-05-05"
+    },
+    {
+      id:"a-rechauffement", title:"Le réchauffement climatique expliqué aux enfants", cat:"planete", journalistId:"j-enzo",
+      excerpt:"La Terre se réchauffe, et c'est en partie à cause de nous.",
+      content:"Quand on brûle du charbon, du pétrole ou de l'essence, cela libère des gaz qui emprisonnent la chaleur autour de la Terre, comme une couverture. Résultat : les températures augmentent, la glace fond aux pôles, et le climat change partout dans le monde.",
+      image:"", featured:false, date:"2026-05-04"
+    },
+    {
+      id:"a-eau", title:"Pourquoi faut-il économiser l'eau ?", cat:"planete", journalistId:"j-enzo",
+      excerpt:"L'eau potable est plus rare qu'on ne le pense.",
+      content:"Même si la Terre est recouverte d'eau, seule une toute petite partie est potable et disponible pour tout le monde. Fermer le robinet en se brossant les dents ou prendre une douche plutôt qu'un bain sont des gestes simples pour ne pas la gaspiller.",
+      image:"", featured:false, date:"2026-05-02"
+    },
+    {
+      id:"a-musique", title:"Les secrets de la musique", cat:"culture", journalistId:"j-enzo",
+      excerpt:"Pourquoi la musique nous donne-t-elle des frissons ?",
+      content:"Quand on écoute une musique qu'on aime, notre cerveau libère une hormone du plaisir, un peu comme quand on mange quelque chose de bon. C'est pour ça qu'une chanson peut nous donner envie de danser, de pleurer ou même la chair de poule !",
+      image:"", featured:false, date:"2026-05-06"
+    },
+    {
+      id:"a-bd", title:"D'où vient la bande dessinée ?", cat:"culture", journalistId:"j-enzo",
+      excerpt:"Des cases et des bulles racontent des histoires depuis plus d'un siècle.",
+      content:"La bande dessinée est née à la fin du 19e siècle, en mélangeant dessins et textes pour raconter une histoire en images. Aujourd'hui, elle existe dans le monde entier, du manga japonais à la BD franco-belge comme Astérix ou Tintin.",
+      image:"", featured:false, date:"2026-05-03"
+    },
+    {
+      id:"a-histoires", title:"Pourquoi on raconte des histoires depuis la nuit des temps ?", cat:"culture", journalistId:"j-enzo",
+      excerpt:"Avant l'écriture, les histoires se transmettaient à l'oral.",
+      content:"Bien avant l'invention de l'écriture, les humains se racontaient déjà des histoires autour du feu pour expliquer le monde, transmettre des leçons ou simplement se divertir. Aujourd'hui encore, romans, films et jeux vidéo continuent cette tradition.",
+      image:"", featured:false, date:"2026-05-01"
+    },
+    {
+      id:"a-vivre-ensemble", title:"C'est quoi vivre ensemble ?", cat:"societe", journalistId:"j-enzo",
+      excerpt:"Respecter les autres, même quand on n'est pas d'accord.",
+      content:"Vivre ensemble, c'est accepter que tout le monde n'ait pas les mêmes goûts, la même culture ou le même avis, et pourtant réussir à s'entraider et à se respecter. Ça commence par des petites choses, comme écouter l'autre avant de répondre.",
+      image:"", featured:false, date:"2026-05-05"
+    },
+    {
+      id:"a-regles-ecole", title:"Pourquoi il y a des règles à l'école ?", cat:"societe", journalistId:"j-enzo",
+      excerpt:"Les règles ne sont pas là pour embêter, mais pour protéger.",
+      content:"Lever la main pour parler, ne pas se bousculer dans les couloirs, respecter les autres : ces règles permettent à tout le monde d'apprendre dans de bonnes conditions, en sécurité. Sans elles, ce serait plus difficile de vivre et d'apprendre ensemble.",
+      image:"", featured:false, date:"2026-05-03"
+    },
+    {
+      id:"a-harcelement", title:"Le harcèlement, comment réagir ?", cat:"societe", journalistId:"j-enzo",
+      excerpt:"Si toi ou un camarade êtes harcelé, il ne faut jamais rester seul.",
+      content:"Le harcèlement, ce sont des moqueries, des insultes ou de la violence qui se répètent contre la même personne. Si cela t'arrive ou que tu le vois arriver à quelqu'un d'autre, il faut absolument en parler à un adulte de confiance : un parent, un enseignant, ou un adulte de l'école. Tu n'es jamais seul face à ça.",
+      image:"", featured:false, date:"2026-05-02"
+    },
+    {
+      id:"a-bermudes", title:"Le Triangle des Bermudes, mythe ou réalité ?", cat:"mysteres", journalistId:"j-enzo",
+      excerpt:"Des bateaux et des avions auraient disparu sans laisser de trace.",
+      content:"Le Triangle des Bermudes est une zone de l'océan Atlantique où plusieurs bateaux et avions auraient mystérieusement disparu. En réalité, les scientifiques expliquent que ces disparitions ont des causes naturelles : tempêtes soudaines et erreurs de navigation, rien de surnaturel !",
+      image:"", featured:false, date:"2026-05-04"
+    },
+    {
+      id:"a-stonehenge", title:"Qui a construit Stonehenge ?", cat:"mysteres", journalistId:"j-enzo",
+      excerpt:"D'énormes pierres dressées il y a environ 5000 ans.",
+      content:"Stonehenge, en Angleterre, est un cercle de pierres géantes dressées il y a environ 5000 ans. Personne ne sait exactement pourquoi il a été construit : un lieu sacré, un calendrier géant, un cimetière ? Le mystère reste entier.",
+      image:"", featured:false, date:"2026-05-02"
+    },
+    {
+      id:"a-fantomes", title:"Existe-t-il vraiment des fantômes ?", cat:"mysteres", journalistId:"j-enzo",
+      excerpt:"Beaucoup de gens racontent avoir vécu des expériences étranges.",
+      content:"Aucune preuve scientifique n'a jamais confirmé l'existence des fantômes. Souvent, les phénomènes étranges s'expliquent par des bruits de maison, des courants d'air ou notre imagination qui joue des tours, surtout dans le noir !",
+      image:"", featured:false, date:"2026-05-01"
+    }
+  ],
+  quizzes: [
+    {
+      id:"q-dinos", title:"Les dinosaures", difficulty:"moyen", theme:"Sauras-tu répondre à toutes les questions sur ces géants de la préhistoire ?",
+      questions:[
+        {q:"Quel est le plus grand dinosaure carnivore connu ?", options:["Tricératops","Tyrannosaure","Vélociraptor","Stégosaure"], correct:1},
+        {q:"À quelle époque vivaient les dinosaures ?", options:["Ère primaire","Ère secondaire","Ère quaternaire","Ère glaciaire"], correct:1},
+        {q:"Que mangeait le Tricératops ?", options:["De la viande","Des poissons","Des plantes","Des insectes"], correct:2}
+      ]
+    }
+  ],
+  magazines: [
+    {id:"m-aout2026", number:"Août 2026", title:"Le grand numéro de l'été !", color:"#2C2A6B", emoji:"🐙", desc:"Des enquêtes exclusives, une BD, des jeux et des posters à découvrir dans ce numéro spécial été."}
+  ],
+  facts: [
+    {id:"f-poulpes", text:"Les poulpes ont 3 cœurs.", emoji:"🐙"},
+    {id:"f-miel", text:"Le miel ne périme jamais.", emoji:"🍯"}
+  ],
+  blogPosts: [
+    {
+      id:"b-bienvenue", title:"Bienvenue sur le blog de la rédaction", author:"Enzo",
+      excerpt:"Ici, on parle des coulisses de SCOUP·STAN.",
+      content:"Bienvenue sur le blog de la rédaction ! Ici, ce n'est pas comme dans le journal : on te raconte les coulisses de SCOUP·STAN, comment on choisit nos sujets, nos petites galères, et nos coups de cœur de la semaine.",
+      date:"2026-05-11"
+    },
+    {
+      id:"b-choix-sujets", title:"Comment on choisit nos sujets ?", author:"Enzo",
+      excerpt:"Une bonne idée d'article, ça se construit en équipe.",
+      content:"Chaque semaine, on se retrouve pour proposer des idées d'articles : une question qu'on s'est posée, une actu qui nous a marqués, une découverte incroyable. On discute, on vote, et les meilleures idées deviennent des enquêtes !",
+      date:"2026-05-09"
+    }
+  ],
+  recruitment: {
+    title:"Rejoins l'équipe de SCOUP·STAN !",
+    text:"Tu aimes écrire, poser des questions, faire des découvertes ou dessiner ? La rédaction de SCOUP·STAN cherche de nouveaux journalistes pour rejoindre l'équipe ! Pas besoin d'être un expert, juste d'avoir envie de participer.",
+    meetingPlace:"Salle de classe, pendant la pause",
+    meetingTime:"Jeudi, à la pause de 10h",
+    contact:"Viens en parler directement à Enzo ou à ton enseignant·e pour t'inscrire."
+  },
+  comments: [],
+  ratings: [],
+  chatMessages: [
+    {id:"c-welcome", pseudo:"Enzo", text:"Bienvenue sur le chat de SCOUP·STAN ! Ici on discute entre journalistes et lecteurs 🙂", date:"2026-05-11T09:00:00"}
+  ],
+  moderation: { banned: [], mutes: {} }
+};
+/* SEED_DATA_END */
+
+/* ============================================================
+   SYNCHRONISATION AUTOMATIQUE (Netlify Functions + Blobs)
+   Fonctionne une fois le site déployé via GitHub + Netlify
+   (pas en simple glisser-déposer, qui ne peut pas installer
+   les dépendances nécessaires). Si la fonction n'est pas
+   disponible, le site continue en mode local (export/import).
+   ============================================================ */
+const SYNC_ENDPOINT = "/.netlify/functions/data";
+let syncAvailable = null;
+let lastSyncedJSON = null;
+let applyingRemoteUpdate = false;
+
+async function trySyncPull(){
+  try{
+    const res = await fetch(SYNC_ENDPOINT, { cache: "no-store" });
+    if(!res.ok) throw new Error("status " + res.status);
+    const remote = await res.json();
+    syncAvailable = true;
+    if(remote){
+      const remoteJSON = JSON.stringify(remote);
+      if(remoteJSON !== lastSyncedJSON){
+        lastSyncedJSON = remoteJSON;
+        applyingRemoteUpdate = true;
+        DATA = remote;
+        localStorage.setItem(DATA_KEY, remoteJSON);
+        render();
+        applyingRemoteUpdate = false;
+      }
+    } else {
+      trySyncPush();
+    }
+  }catch(e){
+    syncAvailable = false;
+  }
+}
+async function trySyncPush(){
+  try{
+    const json = JSON.stringify(DATA);
+    const res = await fetch(SYNC_ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: json
+    });
+    if(!res.ok) throw new Error("status " + res.status);
+    lastSyncedJSON = json;
+    syncAvailable = true;
+  }catch(e){
+    syncAvailable = false;
+  }
+}
+
+const CATEGORIES = [
+  {key:"sciences", label:"Sciences", color:"#2FA9A0", emoji:"🧪"},
+  {key:"animaux", label:"Animaux", color:"#E8935C", emoji:"🐾"},
+  {key:"histoire", label:"Histoire", color:"#B8916A", emoji:"🏛️"},
+  {key:"sport", label:"Sport", color:"#4FAF6D", emoji:"⚽"},
+  {key:"monde", label:"Monde", color:"#4E93D9", emoji:"🌍"},
+  {key:"techno", label:"Technologie", color:"#7C6FE3", emoji:"💻"},
+  {key:"planete", label:"Planète", color:"#4FB88C", emoji:"🌎"},
+  {key:"culture", label:"Culture", color:"#DC6B78", emoji:"🎭"},
+  {key:"societe", label:"Société", color:"#E7B740", emoji:"💡"},
+  {key:"mysteres", label:"Mystères", color:"#8B8FA8", emoji:"🔍"}
+];
+const ADMIN_CODE = "scoupstanoffadmin";
+const DATA_KEY = "scoupstan_data_v1";
+const ACC_KEY = "scoupstan_account_v1";
+
+function loadData(){
+  const saved = localStorage.getItem(DATA_KEY);
+  if(saved){ try{ return JSON.parse(saved); }catch(e){} }
+  return JSON.parse(JSON.stringify(SEED_DATA));
+}
+function persistData(){
+  localStorage.setItem(DATA_KEY, JSON.stringify(DATA));
+  if(!applyingRemoteUpdate){ trySyncPush(); }
+}
+function loadAccount(){
+  const s = localStorage.getItem(ACC_KEY);
+  if(s){ try{ return JSON.parse(s); }catch(e){} }
+  return null;
+}
+function persistAccount(){ localStorage.setItem(ACC_KEY, JSON.stringify(account)); }
+
+let DATA = loadData();
+trySyncPull();
+setInterval(trySyncPull, 5000);
+
+let account = loadAccount();
+let state = { page:"home", param:null, quizPlay:null };
+let accountPanelOpen = false;
+
+/* ---------- helpers ---------- */
+function esc(str){ return (str==null?"":String(str)).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+function catInfo(key){ return CATEGORIES.find(c=>c.key===key) || CATEGORIES[0]; }
+function journalist(id){ return DATA.journalists.find(j=>j.id===id); }
+function fmtDate(iso){
+  try{ const d = new Date(iso+"T00:00:00"); return d.toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'}); }
+  catch(e){ return iso; }
+}
+function readTime(text){ return Math.max(1, Math.round((text||"").split(/\s+/).length/180)) + " min de lecture"; }
+function avatarStyle(color, image){
+  if(image) return `background-image:url('${esc(image)}');background-size:cover;background-position:center;`;
+  return `background:${color};`;
+}
+function coverStyle(color, image, i){
+  if(image) return `background-image:url('${esc(image)}');`;
+  return `background:linear-gradient(135deg, ${color}, ${shade(color)});`;
+}
+function shade(hex){
+  // simple darken for gradient fallback
+  try{
+    let c = hex.replace('#','');
+    let r = Math.max(0,parseInt(c.substr(0,2),16)-30);
+    let g = Math.max(0,parseInt(c.substr(2,2),16)-30);
+    let b = Math.max(0,parseInt(c.substr(4,2),16)-30);
+    return `rgb(${r},${g},${b})`;
+  }catch(e){ return hex; }
+}
+
+/* ---------- NAV ---------- */
+const NAV_ITEMS = [
+  {key:"journal", label:"Journal"},
+  {key:"blog", label:"Blog"},
+  {key:"quiz", label:"Quiz"},
+  {key:"savais-tu", label:"Le savais-tu ?"},
+  {key:"magazine", label:"Magazine"},
+  {key:"journalistes", label:"Journalistes"},
+  {key:"chat", label:"Chat"},
+  {key:"recrutement", label:"Rejoins-nous"}
+];
+function renderNav(){
+  document.getElementById("main-nav").innerHTML = NAV_ITEMS.map(n=>
+    `<button class="${state.page===n.key?'active':''}" onclick="goPage('${n.key}')">${n.label}</button>`
+  ).join("");
+}
+function goPage(key){
+  if(key==="journal") return goJournal();
+  if(key==="blog") return goBlog();
+  if(key==="quiz") return goQuiz();
+  if(key==="savais-tu") return goSavaisTu();
+  if(key==="magazine") return goMagazine();
+  if(key==="journalistes") return goJournalistes();
+  if(key==="chat") return goChat();
+  if(key==="recrutement") return goRecruitment();
+}
+
+function toggleSearch(){
+  document.getElementById("search-row").classList.toggle("open");
+  document.getElementById("search-input").focus();
+}
+function runSearch(){
+  const q = document.getElementById("search-input").value.trim();
+  goJournal(null, q);
+  document.getElementById("search-row").classList.remove("open");
+}
+
+/* ---------- ACCOUNT ---------- */
+function toggleAccountPanel(){
+  accountPanelOpen = !accountPanelOpen;
+  renderAccountPanel();
+}
+function renderAvatarBtn(){
+  const btn = document.getElementById("avatar-btn");
+  if(account){ btn.textContent = account.pseudo.slice(0,1).toUpperCase(); }
+  else{ btn.textContent = "?"; }
+}
+function renderAccountPanel(){
+  const holder = document.getElementById("account-panel-holder");
+  if(!account){
+    holder.innerHTML = `
+      <div class="overlay">
+        <div class="modal">
+          <h3>Bienvenue sur SCOUP·STAN</h3>
+          <p class="sub">Choisis un pseudo et entre ton code pour accéder au journal.</p>
+          <label>Pseudo</label>
+          <input type="text" id="login-pseudo" placeholder="Ton pseudo" onkeydown="if(event.key==='Enter')document.getElementById('login-code').focus()">
+          <label>Code</label>
+          <input type="password" id="login-code" placeholder="Ton code" onkeydown="if(event.key==='Enter')doLogin()">
+          <div class="modal-actions">
+            <button class="btn btn-primary" style="width:100%;" onclick="doLogin()">Se connecter</button>
+          </div>
+        </div>
+      </div>`;
+    return;
+  }
+  if(!accountPanelOpen){ holder.innerHTML=""; return; }
+  holder.innerHTML = `
+    <div class="account-panel">
+      <p>${esc(account.pseudo)} ${account.isAdmin?'<span class="account-badge">ADMIN</span>':''}</p>
+      ${account.isAdmin?`<button class="btn btn-ghost" onclick="goAdmin()">Panneau admin</button>`:''}
+      <button class="btn btn-ghost" onclick="doLogout()">Se déconnecter</button>
+    </div>`;
+}
+function closeAccountOverlay(){ accountPanelOpen=false; renderAccountPanel(); }
+function doLogin(){
+  const pseudo = document.getElementById("login-pseudo").value.trim();
+  const code = document.getElementById("login-code").value.trim();
+  if(!pseudo || !code){ alert("Pseudo et code obligatoires."); return; }
+  if(isBanned(pseudo)){ alert("Ce pseudo a été banni du site."); return; }
+  account = { pseudo, isAdmin: code === ADMIN_CODE };
+  persistAccount();
+  renderAvatarBtn();
+  accountPanelOpen = true;
+  renderAccountPanel();
+  render();
+}
+function doLogout(){
+  account = null;
+  persistAccount();
+  renderAvatarBtn();
+  accountPanelOpen = false;
+  renderAccountPanel();
+  render();
+}
+
+/* ---------- ROUTING ---------- */
+function setCrumbs(items){
+  const el = document.getElementById("crumbs");
+  if(!items || !items.length){ el.classList.add("hidden"); return; }
+  el.classList.remove("hidden");
+  el.innerHTML = items.map((it,i)=> i<items.length-1
+    ? `<button onclick="${it.action}">${esc(it.label)}</button> / `
+    : `<span>${esc(it.label)}</span>`
+  ).join("");
+}
+
+function goHome(){ state = {page:"home", param:null}; render(); window.scrollTo(0,0); }
+function goJournal(catFilter, query){ state = {page:"journal", param:{cat:catFilter||null, q:query||""}}; render(); window.scrollTo(0,0); }
+function goRubrique(key){ state = {page:"rubrique", param:key}; render(); window.scrollTo(0,0); }
+function goArticle(id){ state = {page:"article", param:id}; render(); window.scrollTo(0,0); }
+function goJournalistes(){ state = {page:"journalistes", param:null}; render(); window.scrollTo(0,0); }
+function goJournalistProfile(id){ state = {page:"profile", param:id}; render(); window.scrollTo(0,0); }
+function goQuiz(){ state = {page:"quiz", param:null, quizPlay:null}; render(); window.scrollTo(0,0); }
+function goSavaisTu(){ state = {page:"savais-tu", param:null}; render(); window.scrollTo(0,0); }
+function goMagazine(){ state = {page:"magazine", param:null}; render(); window.scrollTo(0,0); }
+function goBlog(){ state = {page:"blog", param:null}; render(); window.scrollTo(0,0); }
+function goBlogPost(id){ state = {page:"blogpost", param:id}; render(); window.scrollTo(0,0); }
+function goRecruitment(){ state = {page:"recrutement", param:null}; render(); window.scrollTo(0,0); }
+function goChat(){ state = {page:"chat", param:null}; render(); window.scrollTo(0,0); setTimeout(()=>{const b=document.getElementById("chat-scroll"); if(b) b.scrollTop=b.scrollHeight;},0); }
+
+/* ---------- MODERATION HELPERS ---------- */
+function isBanned(pseudo){
+  return DATA.moderation.banned.some(p=>p.toLowerCase()===pseudo.toLowerCase());
+}
+function muteInfo(pseudo){
+  const key = Object.keys(DATA.moderation.mutes).find(p=>p.toLowerCase()===pseudo.toLowerCase());
+  if(!key) return {muted:false};
+  const until = DATA.moderation.mutes[key];
+  if(until===null) return {muted:true, label:"indéfiniment"};
+  if(new Date(until) > new Date()) return {muted:true, label:"jusqu'au "+new Date(until).toLocaleString('fr-FR')};
+  delete DATA.moderation.mutes[key]; persistData();
+  return {muted:false};
+}
+function checkCanPost(){
+  if(!account){ alert("Connecte-toi pour participer."); return false; }
+  if(isBanned(account.pseudo)){ alert("Ton compte a été banni du site."); return false; }
+  const m = muteInfo(account.pseudo);
+  if(m.muted){ alert("Tu es actuellement mis en sourdine ("+m.label+"). Tu ne peux pas publier de message."); return false; }
+  return true;
+}
+function muteUser(pseudo, durationMs){
+  DATA.moderation.mutes[pseudo] = durationMs===null ? null : new Date(Date.now()+durationMs).toISOString();
+  persistData();
+}
+function unmuteUser(pseudo){ delete DATA.moderation.mutes[pseudo]; persistData(); }
+function banUser(pseudo){ if(!DATA.moderation.banned.includes(pseudo)) DATA.moderation.banned.push(pseudo); persistData(); }
+function unbanUser(pseudo){ DATA.moderation.banned = DATA.moderation.banned.filter(p=>p!==pseudo); persistData(); }
+function goAdmin(tab){
+  if(!account || !account.isAdmin){ alert("Connecte-toi avec le code admin pour accéder à cette page."); return; }
+  accountPanelOpen = false; renderAccountPanel();
+  state = {page:"admin", param: tab || "articles"};
+  render(); window.scrollTo(0,0);
+}
+
+/* ============================================================
+   RENDER: HOME
+   ============================================================ */
+function renderHome(){
+  setCrumbs([]);
+  const featured = DATA.articles.find(a=>a.featured) || DATA.articles[0];
+  const fcat = featured ? catInfo(featured.cat) : null;
+  const fjourn = featured ? journalist(featured.journalistId) : null;
+
+  const rubriquesHtml = CATEGORIES.map(c=>`
+    <button class="rubrique-tile" style="background:${c.color}" onclick="goRubrique('${c.key}')">
+      <span class="emoji">${c.emoji}</span>${c.label}
+    </button>`).join("");
+
+  const recent = DATA.articles.slice().sort((a,b)=>new Date(b.date)-new Date(a.date)).slice(0,4);
+  const recentHtml = recent.map(a=>articleCardHtml(a)).join("") || `<p class="empty-msg">Aucun article pour l'instant.</p>`;
+
+  const quiz = DATA.quizzes[0];
+  const fact = DATA.facts[0];
+  const mag = DATA.magazines[0];
+
+  const journHtml = DATA.journalists.slice(0,7).map(j=>`
+    <div class="journ-mini" onclick="goJournalistProfile('${j.id}')">
+      <div class="av" style="${avatarStyle(j.color, j.image)}">${j.image?'':esc(j.name.slice(0,1))}</div>
+      <div class="jname">${esc(j.name)}</div>
+      <div class="jrole">${esc(catInfo(j.cat).label)}</div>
+    </div>`).join("");
+
+  document.getElementById("app").innerHTML = `
+    ${featured ? `
+    <div class="hero">
+      <div class="hero-text">
+        <span class="hero-badge">À la une</span>
+        <h1>${esc(featured.title)}</h1>
+        <p>${esc(featured.excerpt)}</p>
+        ${fjourn ? `<div class="hero-author"><div class="mini-avatar" style="${avatarStyle(fjourn.color, fjourn.image)};width:26px;height:26px;border-radius:50%;"></div> Une enquête de ${esc(fjourn.name)}</div>` : ""}
+        <button class="hero-cta" onclick="goArticle('${featured.id}')">Lire l'article</button>
+      </div>
+      <div class="hero-visual" style="${coverStyle(fcat.color, featured.image)}">${featured.image?'':fcat.emoji}</div>
+    </div>` : ""}
+
+    <section class="block">
+      <div class="block-head"><h2>Les rubriques</h2><button class="see-all" onclick="goJournal()">Voir toutes les rubriques →</button></div>
+      <div class="rubriques-grid">${rubriquesHtml}</div>
+    </section>
+
+    <section class="block">
+      <div class="block-head"><h2>Derniers articles</h2><button class="see-all" onclick="goJournal()">Tout le journal →</button></div>
+      <div class="cards-grid">${recentHtml}</div>
+    </section>
+
+    <section class="block">
+      <div class="mini-row-grid">
+        <div class="quiz-promo">
+          <div class="qmini">Le quiz de la semaine</div>
+          ${quiz ? `<h3>${esc(quiz.title)}</h3><p style="font-size:0.85rem;opacity:0.9">${esc(quiz.theme)}</p><button onclick="goQuiz()">Jouer</button>` : `<p>Bientôt un nouveau quiz !</p>`}
+        </div>
+        <div class="fact-box">
+          <div class="femoji">${fact?fact.emoji:'💡'}</div>
+          <h4 style="margin-bottom:4px;">Le savais-tu ?</h4>
+          <p>${fact?esc(fact.text):'Reviens bientôt pour une nouvelle anecdote.'}</p>
+        </div>
+        <div class="mag-box">
+          <div class="mtag">SCOUP·STAN</div>
+          ${mag ? `<h4>${esc(mag.number)} — ${esc(mag.title)}</h4><button onclick="goMagazine()">Lire le magazine</button>` : `<p>Prochain numéro bientôt.</p>`}
+        </div>
+      </div>
+    </section>
+
+    <section class="block" style="margin-bottom:50px;">
+      <div class="block-head"><h2>Nos journalistes</h2><button class="see-all" onclick="goJournalistes()">Voir tous les journalistes →</button></div>
+      <div class="journ-strip">${journHtml}</div>
+    </section>
+  `;
+}
+
+function articleCardHtml(a){
+  const c = catInfo(a.cat);
+  return `
+    <div class="article-card" onclick="goArticle('${a.id}')">
+      <div class="card-cover" style="${coverStyle(c.color, a.image)}">${a.image?'':c.emoji}</div>
+      <div class="card-body">
+        <span class="card-tag" style="color:${c.color}">${esc(c.label)}</span>
+        <h3>${esc(a.title)}</h3>
+        <div class="card-meta">${fmtDate(a.date)} · ${readTime(a.content)}</div>
+      </div>
+    </div>`;
+}
+
+/* ============================================================
+   RENDER: JOURNAL (liste + filtres)
+   ============================================================ */
+function renderJournal(){
+  setCrumbs([{label:"Accueil", action:"goHome()"},{label:"Le journal"}]);
+  const p = state.param || {};
+  let list = DATA.articles.slice().sort((a,b)=>new Date(b.date)-new Date(a.date));
+  if(p.cat) list = list.filter(a=>a.cat===p.cat);
+  if(p.q) list = list.filter(a=> (a.title+" "+a.excerpt).toLowerCase().includes(p.q.toLowerCase()));
+
+  const catOptions = `<option value="">Toutes les rubriques</option>` + CATEGORIES.map(c=>`<option value="${c.key}" ${p.cat===c.key?'selected':''}>${c.label}</option>`).join("");
+
+  document.getElementById("app").innerHTML = `
+    <section class="block">
+      <h1 style="font-size:1.5rem;margin-bottom:4px;">Le journal</h1>
+      <p style="color:var(--muted);margin-bottom:18px;">Tous les articles de SCOUP·STAN</p>
+      <div class="filter-bar">
+        <select onchange="goJournal(this.value||null, '${(p.q||'').replace(/'/g,"\\'")}')">${catOptions}</select>
+        <input type="text" placeholder="Recherche…" value="${esc(p.q||'')}" onkeydown="if(event.key==='Enter') goJournal('${p.cat||''}', this.value)">
+      </div>
+      <div class="list-grid">
+        ${list.length ? list.map(a=>articleCardHtml(a)).join("") : `<p class="empty-msg">Aucun article ne correspond.</p>`}
+      </div>
+    </section>
+  `;
+}
+
+/* ============================================================
+   RENDER: RUBRIQUE
+   ============================================================ */
+function renderRubrique(){
+  const key = state.param;
+  const c = catInfo(key);
+  setCrumbs([{label:"Accueil", action:"goHome()"},{label:c.label}]);
+  const list = DATA.articles.filter(a=>a.cat===key).sort((a,b)=>new Date(b.date)-new Date(a.date));
+  document.getElementById("app").innerHTML = `
+    <div class="rubrique-banner" style="background:linear-gradient(135deg, ${c.color}, ${shade(c.color)})">
+      <div class="rbemoji">${c.emoji}</div>
+      <div><h1>${esc(c.label)}</h1><p>Découvre le monde qui t'entoure grâce à ${esc(c.label.toLowerCase())} !</p></div>
+    </div>
+    <section class="block" style="margin-bottom:50px;">
+      <div class="list-grid">
+        ${list.length ? list.map(a=>articleCardHtml(a)).join("") : `<p class="empty-msg">Aucun article dans cette rubrique pour l'instant.</p>`}
+      </div>
+    </section>
+  `;
+}
+
+/* ============================================================
+   RENDER: ARTICLE
+   ============================================================ */
+/* ---------- RATINGS ---------- */
+function avgRating(articleId){
+  const list = DATA.ratings.filter(r=>r.articleId===articleId);
+  if(!list.length) return {avg:0, count:0};
+  return {avg: list.reduce((s,r)=>s+r.stars,0)/list.length, count:list.length};
+}
+function myRating(articleId){
+  if(!account) return 0;
+  const r = DATA.ratings.find(r=>r.articleId===articleId && r.pseudo===account.pseudo);
+  return r ? r.stars : 0;
+}
+function ratingHtml(articleId){
+  const {avg, count} = avgRating(articleId);
+  const mine = myRating(articleId);
+  const stars = [1,2,3,4,5].map(i=>
+    `<span onclick="setRating('${articleId}',${i})" style="cursor:pointer;font-size:1.4rem;color:${i<=mine?'#F5C518':'#DDE1EE'};">★</span>`
+  ).join("");
+  return `
+    <div class="mini-box" style="margin-top:24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+      <div>
+        <div style="font-size:0.72rem;font-weight:800;text-transform:uppercase;color:var(--muted);margin-bottom:4px;">Ta note</div>
+        <div>${stars}</div>
+      </div>
+      <div style="text-align:right;">
+        <div style="font-family:'Fredoka',sans-serif;font-size:1.3rem;color:var(--navy);">${avg.toFixed(1)} ★</div>
+        <div style="font-size:0.72rem;color:var(--muted);">${count} note${count>1?'s':''}</div>
+      </div>
+    </div>`;
+}
+function setRating(articleId, stars){
+  if(!account){ alert("Connecte-toi pour noter cet article."); return; }
+  DATA.ratings = DATA.ratings.filter(r=>!(r.articleId===articleId && r.pseudo===account.pseudo));
+  DATA.ratings.push({articleId, pseudo:account.pseudo, stars});
+  persistData();
+  render();
+}
+
+/* ---------- COMMENTS ---------- */
+function commentsHtml(articleId){
+  const list = DATA.comments.filter(c=>c.articleId===articleId).sort((a,b)=>new Date(a.date)-new Date(b.date));
+  const rows = list.map(c=>`
+    <div class="admin-item-row" style="align-items:flex-start;">
+      <div>
+        <div style="font-weight:800;font-size:0.86rem;">${esc(c.pseudo)} <span style="font-weight:400;color:var(--muted);font-size:0.72rem;">${new Date(c.date).toLocaleString('fr-FR')}</span></div>
+        <div style="font-size:0.9rem;margin-top:2px;">${esc(c.text)}</div>
+      </div>
+      ${account && account.isAdmin ? `<button onclick="deleteComment('${c.id}')" style="font-size:0.68rem;padding:4px 9px;border-radius:6px;border:1px solid var(--line);background:#fff;cursor:pointer;flex-shrink:0;">Suppr.</button>` : ""}
+    </div>`).join("") || `<p style="color:var(--muted);font-size:0.85rem;">Pas encore de commentaire. Sois le premier !</p>`;
+  return `
+    <div class="mini-box" style="margin-top:16px;">
+      <h4 style="margin-bottom:12px;">Commentaires (${list.length})</h4>
+      ${rows}
+      <div style="margin-top:14px;display:flex;gap:8px;">
+        <input type="text" id="comment-input-${articleId}" placeholder="${account?'Écris un commentaire…':'Connecte-toi pour commenter'}" style="flex:1;border:1px solid var(--line);border-radius:9px;padding:9px 12px;font-family:inherit;" ${account?'':'disabled'} onkeydown="if(event.key==='Enter') postComment('${articleId}')">
+        <button class="btn btn-primary" onclick="postComment('${articleId}')" ${account?'':'disabled'}>Envoyer</button>
+      </div>
+    </div>`;
+}
+function postComment(articleId){
+  if(!checkCanPost()) return;
+  const input = document.getElementById("comment-input-"+articleId);
+  const text = input.value.trim();
+  if(!text) return;
+  DATA.comments.push({id:"cm"+Date.now(), articleId, pseudo:account.pseudo, text, date:new Date().toISOString()});
+  persistData();
+  render();
+}
+function deleteComment(id){
+  DATA.comments = DATA.comments.filter(c=>c.id!==id);
+  persistData();
+  render();
+}
+
+function renderArticle(){
+  const a = DATA.articles.find(x=>x.id===state.param);
+  if(!a){ goJournal(); return; }
+  const c = catInfo(a.cat);
+  const j = journalist(a.journalistId);
+  setCrumbs([{label:"Accueil", action:"goHome()"},{label:c.label, action:`goRubrique('${a.cat}')`},{label:a.title}]);
+
+  const related = DATA.articles.filter(x=>x.cat===a.cat && x.id!==a.id).slice(0,3);
+  const relatedHtml = related.map(r=>{
+    const rc = catInfo(r.cat);
+    return `<div class="mini-card" onclick="goArticle('${r.id}')">
+      <div class="mcover" style="${coverStyle(rc.color, r.image)}">${r.image?'':rc.emoji}</div>
+      <div><div class="mtitle">${esc(r.title)}</div><div class="mtag2">${esc(rc.label)}</div></div>
+    </div>`;
+  }).join("") || `<p style="color:var(--muted);font-size:0.85rem;">Rien d'autre pour l'instant.</p>`;
+
+  document.getElementById("app").innerHTML = `
+    <div class="article-layout">
+      <div class="author-card">
+        ${j?`
+        <div class="av" style="${avatarStyle(j.color,j.image)}">${j.image?'':esc(j.name.slice(0,1))}</div>
+        <h4>${esc(j.name)}</h4>
+        <p>Journaliste ${esc(c.label.toLowerCase())}</p>
+        <button onclick="goJournalistProfile('${j.id}')">Voir son profil</button>
+        `:""}
+        <div class="share-row"><span>📘</span><span>🐦</span><span>✉️</span></div>
+      </div>
+      <div class="article-main">
+        <span class="card-tag" style="color:${c.color}">${esc(c.label)}</span>
+        <h1>${esc(a.title)}</h1>
+        <div class="ameta">🕒 ${fmtDate(a.date)} · ${readTime(a.content)}</div>
+        <div class="cover" style="${coverStyle(c.color, a.image)}">${a.image?'':c.emoji}</div>
+        <div class="article-content">${esc(a.content)}</div>
+        ${ratingHtml(a.id)}
+        ${commentsHtml(a.id)}
+      </div>
+      <div>
+        <div class="aside-title">À lire aussi</div>
+        ${relatedHtml}
+      </div>
+    </div>
+  `;
+}
+
+/* ============================================================
+   RENDER: JOURNALISTES
+   ============================================================ */
+function renderJournalistes(){
+  setCrumbs([{label:"Accueil", action:"goHome()"},{label:"Journalistes"}]);
+  const html = DATA.journalists.map(j=>{
+    const c = catInfo(j.cat);
+    return `<div class="journ-card" onclick="goJournalistProfile('${j.id}')">
+      <div class="av" style="${avatarStyle(j.color,j.image)}">${j.image?'':esc(j.name.slice(0,1))}</div>
+      <h3>${esc(j.name)}</h3>
+      <div class="jspec">${esc(j.role)} · ${esc(c.label)}</div>
+    </div>`;
+  }).join("");
+  document.getElementById("app").innerHTML = `
+    <section class="block" style="margin-bottom:50px;">
+      <h1 style="font-size:1.5rem;margin-bottom:16px;">Nos journalistes</h1>
+      <div class="journ-grid">${html}</div>
+    </section>
+  `;
+}
+function renderProfile(){
+  const j = journalist(state.param);
+  if(!j){ goJournalistes(); return; }
+  const c = catInfo(j.cat);
+  setCrumbs([{label:"Accueil", action:"goHome()"},{label:"Journalistes", action:"goJournalistes()"},{label:j.name}]);
+  const arts = DATA.articles.filter(a=>a.journalistId===j.id).sort((a,b)=>new Date(b.date)-new Date(a.date));
+  document.getElementById("app").innerHTML = `
+    <div class="profile-layout">
+      <div class="profile-card">
+        <div class="av" style="${avatarStyle(j.color,j.image)};width:96px;height:96px;font-size:2.3rem;">${j.image?'':esc(j.name.slice(0,1))}</div>
+        <h2>${esc(j.name)}</h2>
+        <div class="jspec">${esc(j.role)} · ${esc(c.label)}</div>
+        <p>${esc(j.bio||"")}</p>
+      </div>
+      <div>
+        <div class="aside-title">Ses articles (${arts.length})</div>
+        <div class="list-grid">
+          ${arts.length ? arts.map(a=>articleCardHtml(a)).join("") : `<p class="empty-msg">Pas encore d'article publié.</p>`}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+/* ============================================================
+   RENDER: QUIZ
+   ============================================================ */
+function renderQuiz(){
+  setCrumbs([{label:"Accueil", action:"goHome()"},{label:"Quiz"}]);
+  if(state.quizPlay){ return renderQuizPlay(); }
+  const main = DATA.quizzes[0];
+  const rowsHtml = DATA.quizzes.map(q=>`
+    <div class="quiz-row">
+      <div><div style="font-weight:800;font-size:0.9rem;">${esc(q.title)}</div></div>
+      <span class="diff-pill diff-${q.difficulty}">${q.difficulty}</span>
+      <button class="play-btn" onclick="startQuiz('${q.id}')">Jouer</button>
+    </div>`).join("") || `<p class="empty-msg">Aucun quiz pour l'instant.</p>`;
+
+  document.getElementById("app").innerHTML = `
+    <section class="block" style="margin-bottom:50px;">
+      <div class="quiz-layout">
+        <div class="quiz-hero">
+          <div class="qtag">Le quiz de la semaine</div>
+          ${main ? `<h2>${esc(main.title)}</h2><p>${esc(main.theme)}</p><button onclick="startQuiz('${main.id}')">Jouer</button>` : `<p>Pas encore de quiz.</p>`}
+        </div>
+        <div class="quiz-list-box">
+          <div class="aside-title">Tous les quiz</div>
+          ${rowsHtml}
+        </div>
+      </div>
+    </section>
+  `;
+}
+function startQuiz(id){
+  const quiz = DATA.quizzes.find(q=>q.id===id);
+  if(!quiz) return;
+  state.quizPlay = {quizId:id, index:0, score:0, answered:false, picked:null};
+  render();
+  window.scrollTo(0,0);
+}
+function renderQuizPlay(){
+  const quiz = DATA.quizzes.find(q=>q.id===state.quizPlay.quizId);
+  const qp = state.quizPlay;
+  if(qp.index >= quiz.questions.length){
+    document.getElementById("app").innerHTML = `
+      <div class="quiz-play">
+        <div class="quiz-result">
+          <div class="score">${qp.score} / ${quiz.questions.length}</div>
+          <p style="color:var(--muted);margin:10px 0 20px;">Bien joué !</p>
+          <button class="btn btn-primary" onclick="goQuiz()">Retour aux quiz</button>
+        </div>
+      </div>`;
+    return;
+  }
+  const q = quiz.questions[qp.index];
+  const optsHtml = q.options.map((opt,i)=>{
+    let cls = "quiz-opt";
+    if(qp.answered){
+      if(i===q.correct) cls += " correct";
+      else if(i===qp.picked) cls += " wrong";
+    }
+    return `<button class="${cls}" onclick="answerQuiz(${i})" ${qp.answered?'disabled':''}>${esc(opt)}</button>`;
+  }).join("");
+  document.getElementById("app").innerHTML = `
+    <div class="quiz-play">
+      <div class="quiz-progress">Question ${qp.index+1} / ${quiz.questions.length}</div>
+      <div class="quiz-q">${esc(q.q)}</div>
+      ${optsHtml}
+      ${qp.answered ? `<button class="btn btn-primary" style="margin-top:14px;width:100%;" onclick="nextQuiz()">Suivant →</button>` : ""}
+    </div>`;
+}
+function answerQuiz(i){
+  const qp = state.quizPlay;
+  if(qp.answered) return;
+  const quiz = DATA.quizzes.find(q=>q.id===qp.quizId);
+  qp.answered = true; qp.picked = i;
+  if(i===quiz.questions[qp.index].correct) qp.score++;
+  render();
+}
+function nextQuiz(){
+  const qp = state.quizPlay;
+  qp.index++; qp.answered=false; qp.picked=null;
+  render();
+}
+
+/* ============================================================
+   RENDER: LE SAVAIS-TU
+   ============================================================ */
+function renderSavaisTu(){
+  setCrumbs([{label:"Accueil", action:"goHome()"},{label:"Le savais-tu ?"}]);
+  const html = DATA.facts.map(f=>`
+    <div class="fact-box" style="margin-bottom:14px;">
+      <div class="femoji">${f.emoji}</div>
+      <p>${esc(f.text)}</p>
+    </div>`).join("") || `<p class="empty-msg">Pas encore d'anecdote.</p>`;
+  document.getElementById("app").innerHTML = `
+    <section class="block" style="max-width:640px;margin-bottom:50px;">
+      <h1 style="font-size:1.5rem;margin-bottom:16px;">Le savais-tu ?</h1>
+      ${html}
+    </section>`;
+}
+
+/* ============================================================
+   RENDER: BLOG
+   ============================================================ */
+function renderBlog(){
+  setCrumbs([{label:"Accueil", action:"goHome()"},{label:"Blog"}]);
+  const posts = DATA.blogPosts.slice().sort((a,b)=>new Date(b.date)-new Date(a.date));
+  const html = posts.map(p=>`
+    <div class="mini-card" style="align-items:flex-start;padding:16px;cursor:pointer;" onclick="goBlogPost('${p.id}')">
+      <div class="mcover" style="background:linear-gradient(135deg,var(--purple),var(--purple-dark));width:52px;height:52px;">✍️</div>
+      <div>
+        <div class="mtitle" style="font-size:0.98rem;margin-bottom:4px;">${esc(p.title)}</div>
+        <div class="mtag2" style="margin-bottom:6px;">${fmtDate(p.date)} · ${esc(p.author||'')}</div>
+        <div style="font-size:0.86rem;color:var(--muted);">${esc(p.excerpt)}</div>
+      </div>
+    </div>`).join("") || `<p class="empty-msg">Pas encore de billet de blog.</p>`;
+  document.getElementById("app").innerHTML = `
+    <section class="block" style="max-width:680px;margin-bottom:50px;">
+      <h1 style="font-size:1.5rem;margin-bottom:4px;">Le blog de la rédaction</h1>
+      <p style="color:var(--muted);margin-bottom:18px;">Les coulisses de SCOUP·STAN, racontées par l'équipe.</p>
+      ${html}
+    </section>`;
+}
+function renderBlogPost(){
+  const p = DATA.blogPosts.find(x=>x.id===state.param);
+  if(!p){ goBlog(); return; }
+  setCrumbs([{label:"Accueil", action:"goHome()"},{label:"Blog", action:"goBlog()"},{label:p.title}]);
+  document.getElementById("app").innerHTML = `
+    <section class="block" style="max-width:680px;margin-bottom:50px;">
+      <div class="article-main">
+        <div class="ameta">${fmtDate(p.date)} · ${esc(p.author||'')}</div>
+        <h1>${esc(p.title)}</h1>
+        <div class="article-content" style="margin-top:14px;">${esc(p.content)}</div>
+      </div>
+    </section>`;
+}
+
+/* ============================================================
+   RENDER: RECRUTEMENT
+   ============================================================ */
+function renderRecruitment(){
+  setCrumbs([{label:"Accueil", action:"goHome()"},{label:"Rejoins-nous"}]);
+  const r = DATA.recruitment || {};
+  document.getElementById("app").innerHTML = `
+    <section class="block" style="max-width:640px;margin-bottom:50px;">
+      <div class="quiz-hero" style="background:linear-gradient(135deg, var(--navy-deep), var(--navy-light));">
+        <div class="qtag">Recrutement</div>
+        <h2>${esc(r.title||"Rejoins l'équipe !")}</h2>
+        <p>${esc(r.text||"")}</p>
+      </div>
+      <div class="mini-box" style="margin-top:18px;">
+        <h4>📍 Rendez-vous</h4>
+        <p style="font-size:1rem;font-weight:800;color:var(--navy);margin-bottom:4px;">${esc(r.meetingTime||"")}</p>
+        <p style="font-size:0.9rem;color:var(--muted);">${esc(r.meetingPlace||"")}</p>
+      </div>
+      <div class="mini-box" style="margin-top:14px;">
+        <h4>✉️ Pour t'inscrire</h4>
+        <p style="font-size:0.92rem;">${esc(r.contact||"")}</p>
+      </div>
+    </section>`;
+}
+
+/* ============================================================
+   RENDER: CHAT
+   ============================================================ */
+function renderChat(){
+  setCrumbs([{label:"Accueil", action:"goHome()"},{label:"Chat"}]);
+  const msgs = DATA.chatMessages.slice().sort((a,b)=>new Date(a.date)-new Date(b.date));
+  const bubbles = msgs.map(m=>{
+    const mine = account && m.pseudo===account.pseudo;
+    return `<div style="display:flex;flex-direction:column;align-items:${mine?'flex-end':'flex-start'};margin-bottom:10px;">
+      <div style="font-size:0.68rem;color:var(--muted);font-weight:700;margin-bottom:2px;">${esc(m.pseudo)} · ${new Date(m.date).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}</div>
+      <div style="display:flex;gap:6px;align-items:center;max-width:80%;">
+        <div style="background:${mine?'var(--navy)':'#fff'};color:${mine?'#fff':'var(--ink)'};border:1px solid var(--line);border-radius:14px;padding:9px 14px;font-size:0.9rem;">${esc(m.text)}</div>
+        ${account && account.isAdmin ? `<button onclick="deleteChatMessage('${m.id}')" style="font-size:0.62rem;padding:3px 7px;border-radius:6px;border:1px solid var(--line);background:#fff;cursor:pointer;">✕</button>` : ""}
+      </div>
+    </div>`;
+  }).join("") || `<p class="empty-msg">Pas encore de message. Lance la discussion !</p>`;
+
+  document.getElementById("app").innerHTML = `
+    <section class="block" style="max-width:680px;margin-bottom:50px;">
+      <h1 style="font-size:1.5rem;margin-bottom:4px;">Chat SCOUP·STAN</h1>
+      <p style="color:var(--muted);margin-bottom:16px;">Discute avec les journalistes et les autres lecteurs.</p>
+      <div class="mini-box" style="padding:16px;">
+        <div id="chat-scroll" style="max-height:420px;overflow-y:auto;padding-right:4px;margin-bottom:14px;">${bubbles}</div>
+        <div style="display:flex;gap:8px;">
+          <input type="text" id="chat-input" placeholder="${account?'Ton message…':'Connecte-toi pour écrire'}" style="flex:1;border:1px solid var(--line);border-radius:9px;padding:10px 12px;font-family:inherit;" ${account?'':'disabled'} onkeydown="if(event.key==='Enter') postChatMessage()">
+          <button class="btn btn-primary" onclick="postChatMessage()" ${account?'':'disabled'}>Envoyer</button>
+        </div>
+      </div>
+    </section>`;
+}
+function postChatMessage(){
+  if(!checkCanPost()) return;
+  const input = document.getElementById("chat-input");
+  const text = input.value.trim();
+  if(!text) return;
+  DATA.chatMessages.push({id:"c"+Date.now(), pseudo:account.pseudo, text, date:new Date().toISOString()});
+  persistData();
+  render();
+  setTimeout(()=>{const b=document.getElementById("chat-scroll"); if(b) b.scrollTop=b.scrollHeight;},0);
+}
+function deleteChatMessage(id){
+  DATA.chatMessages = DATA.chatMessages.filter(m=>m.id!==id);
+  persistData();
+  render();
+}
+
+/* ============================================================
+   RENDER: MAGAZINE
+   ============================================================ */
+function renderMagazine(){
+  setCrumbs([{label:"Accueil", action:"goHome()"},{label:"Magazine"}]);
+  const html = DATA.magazines.map(m=>`
+    <div class="mag-cover" style="background:linear-gradient(160deg, ${m.color}, ${shade(m.color)})" onclick="alert('${esc(m.desc).replace(/'/g,"\\'")}')">
+      <div class="mlogo">SCOUP·STAN</div>
+      <div class="memoji">${m.emoji}</div>
+      <div class="mdate">${esc(m.number)}</div>
+    </div>`).join("") || `<p class="empty-msg">Pas encore de numéro publié.</p>`;
+  document.getElementById("app").innerHTML = `
+    <section class="block" style="margin-bottom:50px;">
+      <h1 style="font-size:1.5rem;margin-bottom:16px;">Le magazine Scoup-Stan</h1>
+      <div class="mag-grid">${html}</div>
+    </section>`;
+}
+
+/* ============================================================
+   RENDER: ADMIN
+   ============================================================ */
+const ADMIN_TABS = ["articles","blog","journalistes","quiz","magazine","savais-tu","recrutement","moderation","publier"];
+function renderAdmin(){
+  setCrumbs([{label:"Accueil", action:"goHome()"},{label:"Admin"}]);
+  const tab = state.param || "articles";
+  const tabsHtml = ADMIN_TABS.map(t=>`<button class="${tab===t?'active':''}" onclick="goAdmin('${t}')">${t.charAt(0).toUpperCase()+t.slice(1)}</button>`).join("");
+  document.getElementById("app").innerHTML = `
+    <div class="admin-wrap">
+      <h1 style="font-size:1.4rem;margin-bottom:16px;">Panneau admin</h1>
+      <div class="admin-tabs">${tabsHtml}</div>
+      <div id="admin-content"></div>
+    </div>`;
+  if(tab==="articles") renderAdminArticles();
+  else if(tab==="journalistes") renderAdminJournalists();
+  else if(tab==="quiz") renderAdminQuiz();
+  else if(tab==="magazine") renderAdminMagazine();
+  else if(tab==="savais-tu") renderAdminFacts();
+  else if(tab==="blog") renderAdminBlog();
+  else if(tab==="recrutement") renderAdminRecruitment();
+  else if(tab==="moderation") renderAdminModeration();
+  else if(tab==="publier") renderAdminPublish();
+}
+
+/* ---- Admin: Articles ---- */
+let editingArticleId = null;
+function renderAdminArticles(){
+  const journOpts = DATA.journalists.map(j=>`<option value="${j.id}">${esc(j.name)}</option>`).join("");
+  const catOpts = CATEGORIES.map(c=>`<option value="${c.key}">${c.label}</option>`).join("");
+  const editing = editingArticleId ? DATA.articles.find(a=>a.id===editingArticleId) : null;
+  const listHtml = DATA.articles.slice().sort((a,b)=>new Date(b.date)-new Date(a.date)).map(a=>`
+    <div class="admin-item-row">
+      <span>${esc(a.title)} ${a.featured?'⭐':''}</span>
+      <div class="admin-item-actions">
+        <button onclick="editArticle('${a.id}')">Éditer</button>
+        <button onclick="deleteArticle('${a.id}')">Suppr.</button>
+      </div>
+    </div>`).join("") || `<p style="color:var(--muted);">Aucun article.</p>`;
+
+  document.getElementById("admin-content").innerHTML = `
+    <div class="admin-section">
+      <h3>${editing?"Éditer l'article":'Nouvel article'}</h3>
+      <div class="form-grid">
+        <div class="full"><label>Titre</label><input id="af-title" value="${editing?esc(editing.title):''}"></div>
+        <div><label>Rubrique</label><select id="af-cat">${catOpts}</select></div>
+        <div><label>Journaliste</label><select id="af-journ">${journOpts}</select></div>
+        <div class="full"><label>Image (URL, optionnel)</label><input id="af-image" value="${editing?esc(editing.image||''):''}"></div>
+        <div class="full"><label>Extrait</label><textarea id="af-excerpt" style="min-height:50px;">${editing?esc(editing.excerpt):''}</textarea></div>
+        <div class="full"><label>Contenu complet</label><textarea id="af-content">${editing?esc(editing.content):''}</textarea></div>
+        <div><label><input type="checkbox" id="af-featured" ${editing&&editing.featured?'checked':''} style="width:auto;display:inline-block;"> À la une</label></div>
+      </div>
+      <div style="margin-top:16px;display:flex;gap:10px;">
+        <button class="btn btn-primary" onclick="saveArticleAdmin()">Enregistrer</button>
+        <button class="btn btn-ghost" onclick="editingArticleId=null;renderAdminArticles();">Nouveau / annuler</button>
+      </div>
+    </div>
+    <div class="admin-section" style="margin-top:20px;">
+      <h3>Articles (${DATA.articles.length})</h3>
+      ${listHtml}
+    </div>`;
+  if(editing){ document.getElementById("af-cat").value = editing.cat; document.getElementById("af-journ").value = editing.journalistId; }
+}
+function editArticle(id){ editingArticleId = id; renderAdminArticles(); }
+function deleteArticle(id){ if(!confirm("Supprimer cet article ?"))return; DATA.articles = DATA.articles.filter(a=>a.id!==id); persistData(); renderAdminArticles(); }
+function saveArticleAdmin(){
+  const title = document.getElementById("af-title").value.trim();
+  if(!title){ alert("Le titre est obligatoire."); return; }
+  const payload = {
+    title, cat: document.getElementById("af-cat").value, journalistId: document.getElementById("af-journ").value,
+    image: document.getElementById("af-image").value.trim(),
+    excerpt: document.getElementById("af-excerpt").value.trim() || title,
+    content: document.getElementById("af-content").value.trim(),
+    featured: document.getElementById("af-featured").checked
+  };
+  if(editingArticleId){
+    Object.assign(DATA.articles.find(a=>a.id===editingArticleId), payload);
+  } else {
+    DATA.articles.push(Object.assign({id:"a"+Date.now(), date: new Date().toISOString().slice(0,10)}, payload));
+  }
+  persistData(); editingArticleId=null; renderAdminArticles();
+}
+
+/* ---- Admin: Journalistes ---- */
+let editingJournId = null;
+function renderAdminJournalists(){
+  const catOpts = CATEGORIES.map(c=>`<option value="${c.key}">${c.label}</option>`).join("");
+  const editing = editingJournId ? DATA.journalists.find(j=>j.id===editingJournId) : null;
+  const listHtml = DATA.journalists.map(j=>`
+    <div class="admin-item-row">
+      <span>${esc(j.name)} — ${esc(j.role)}</span>
+      <div class="admin-item-actions">
+        <button onclick="editJourn('${j.id}')">Éditer</button>
+        <button onclick="deleteJourn('${j.id}')">Suppr.</button>
+      </div>
+    </div>`).join("");
+  document.getElementById("admin-content").innerHTML = `
+    <div class="admin-section">
+      <h3>${editing?'Éditer le journaliste':'Nouveau journaliste'}</h3>
+      <div class="form-grid">
+        <div><label>Prénom</label><input id="jf-name" value="${editing?esc(editing.name):''}"></div>
+        <div><label>Rôle</label><input id="jf-role" value="${editing?esc(editing.role):'Journaliste'}"></div>
+        <div><label>Rubrique</label><select id="jf-cat">${catOpts}</select></div>
+        <div><label>Couleur avatar</label><input type="color" id="jf-color" value="${editing?editing.color:'#4E93D9'}"></div>
+        <div class="full"><label>Photo (URL, optionnel)</label><input id="jf-image" value="${editing?esc(editing.image||''):''}"></div>
+        <div class="full"><label>Bio courte</label><textarea id="jf-bio" style="min-height:70px;">${editing?esc(editing.bio||''):''}</textarea></div>
+      </div>
+      <div style="margin-top:16px;display:flex;gap:10px;">
+        <button class="btn btn-primary" onclick="saveJournAdmin()">Enregistrer</button>
+        <button class="btn btn-ghost" onclick="editingJournId=null;renderAdminJournalists();">Nouveau / annuler</button>
+      </div>
+    </div>
+    <div class="admin-section" style="margin-top:20px;"><h3>Journalistes (${DATA.journalists.length})</h3>${listHtml}</div>`;
+  if(editing){ document.getElementById("jf-cat").value = editing.cat; }
+}
+function editJourn(id){ editingJournId=id; renderAdminJournalists(); }
+function deleteJourn(id){ if(!confirm("Supprimer ce journaliste ?"))return; DATA.journalists = DATA.journalists.filter(j=>j.id!==id); persistData(); renderAdminJournalists(); }
+function saveJournAdmin(){
+  const name = document.getElementById("jf-name").value.trim();
+  if(!name){ alert("Le prénom est obligatoire."); return; }
+  const payload = {
+    name, role: document.getElementById("jf-role").value.trim() || "Journaliste",
+    cat: document.getElementById("jf-cat").value, color: document.getElementById("jf-color").value,
+    image: document.getElementById("jf-image").value.trim(), bio: document.getElementById("jf-bio").value.trim()
+  };
+  if(editingJournId){ Object.assign(DATA.journalists.find(j=>j.id===editingJournId), payload); }
+  else{ DATA.journalists.push(Object.assign({id:"j"+Date.now()}, payload)); }
+  persistData(); editingJournId=null; renderAdminJournalists();
+}
+
+/* ---- Admin: Quiz ---- */
+let quizBuilderQuestions = [];
+function renderAdminQuiz(){
+  const listHtml = DATA.quizzes.map(q=>`
+    <div class="admin-item-row">
+      <span>${esc(q.title)} (${q.questions.length} questions)</span>
+      <div class="admin-item-actions"><button onclick="deleteQuiz('${q.id}')">Suppr.</button></div>
+    </div>`).join("") || `<p style="color:var(--muted);">Aucun quiz.</p>`;
+  const qHtml = quizBuilderQuestions.map((q,i)=>`
+    <div class="qbuild-question">
+      <input placeholder="Question ${i+1}" value="${esc(q.q)}" onchange="quizBuilderQuestions[${i}].q=this.value">
+      ${q.options.map((o,oi)=>`<input placeholder="Option ${oi+1}" value="${esc(o)}" onchange="quizBuilderQuestions[${i}].options[${oi}]=this.value" style="margin-bottom:4px;">`).join("")}
+      <label style="display:inline-block;margin-top:4px;">Bonne réponse (numéro 1-4) :
+        <input type="number" min="1" max="4" value="${q.correct+1}" style="width:60px;display:inline-block;" onchange="quizBuilderQuestions[${i}].correct=this.value-1">
+      </label>
+    </div>`).join("");
+  document.getElementById("admin-content").innerHTML = `
+    <div class="admin-section">
+      <h3>Nouveau quiz</h3>
+      <div class="form-grid">
+        <div class="full"><label>Titre</label><input id="qf-title"></div>
+        <div><label>Difficulté</label><select id="qf-diff"><option value="facile">Facile</option><option value="moyen" selected>Moyen</option><option value="difficile">Difficile</option></select></div>
+        <div class="full"><label>Accroche</label><textarea id="qf-theme" style="min-height:50px;"></textarea></div>
+      </div>
+      <div style="margin-top:14px;">${qHtml}</div>
+      <div style="margin-top:10px;display:flex;gap:10px;">
+        <button class="btn btn-ghost" onclick="addQuizQuestion()">+ Ajouter une question</button>
+        <button class="btn btn-primary" onclick="saveQuizAdmin()">Enregistrer le quiz</button>
+      </div>
+    </div>
+    <div class="admin-section" style="margin-top:20px;"><h3>Quiz existants</h3>${listHtml}</div>`;
+}
+function addQuizQuestion(){ quizBuilderQuestions.push({q:"",options:["","","",""],correct:0}); renderAdminQuiz(); }
+function deleteQuiz(id){ if(!confirm("Supprimer ce quiz ?"))return; DATA.quizzes = DATA.quizzes.filter(q=>q.id!==id); persistData(); renderAdminQuiz(); }
+function saveQuizAdmin(){
+  const title = document.getElementById("qf-title").value.trim();
+  if(!title || quizBuilderQuestions.length===0){ alert("Titre + au moins une question requis."); return; }
+  DATA.quizzes.push({
+    id:"q"+Date.now(), title, difficulty: document.getElementById("qf-diff").value,
+    theme: document.getElementById("qf-theme").value.trim(), questions: quizBuilderQuestions
+  });
+  persistData(); quizBuilderQuestions=[]; renderAdminQuiz();
+}
+
+/* ---- Admin: Magazine ---- */
+function renderAdminMagazine(){
+  const listHtml = DATA.magazines.map(m=>`
+    <div class="admin-item-row"><span>${esc(m.number)} — ${esc(m.title)}</span>
+    <div class="admin-item-actions"><button onclick="deleteMag('${m.id}')">Suppr.</button></div></div>`).join("") || `<p style="color:var(--muted);">Aucun numéro.</p>`;
+  document.getElementById("admin-content").innerHTML = `
+    <div class="admin-section">
+      <h3>Nouveau numéro</h3>
+      <div class="form-grid">
+        <div><label>Numéro / mois</label><input id="mf-number" placeholder="Ex : Septembre 2026"></div>
+        <div><label>Emoji couverture</label><input id="mf-emoji" placeholder="🚀"></div>
+        <div><label>Couleur</label><input type="color" id="mf-color" value="#2C2A6B"></div>
+        <div class="full"><label>Titre du numéro</label><input id="mf-title"></div>
+        <div class="full"><label>Description</label><textarea id="mf-desc"></textarea></div>
+      </div>
+      <div style="margin-top:16px;"><button class="btn btn-primary" onclick="saveMagAdmin()">Enregistrer</button></div>
+    </div>
+    <div class="admin-section" style="margin-top:20px;"><h3>Numéros publiés</h3>${listHtml}</div>`;
+}
+function deleteMag(id){ DATA.magazines = DATA.magazines.filter(m=>m.id!==id); persistData(); renderAdminMagazine(); }
+function saveMagAdmin(){
+  const number = document.getElementById("mf-number").value.trim();
+  if(!number){ alert("Le numéro/mois est obligatoire."); return; }
+  DATA.magazines.unshift({
+    id:"m"+Date.now(), number, title: document.getElementById("mf-title").value.trim(),
+    emoji: document.getElementById("mf-emoji").value.trim() || "📰",
+    color: document.getElementById("mf-color").value, desc: document.getElementById("mf-desc").value.trim()
+  });
+  persistData(); renderAdminMagazine();
+}
+
+/* ---- Admin: Savais-tu ---- */
+function renderAdminFacts(){
+  const listHtml = DATA.facts.map(f=>`
+    <div class="admin-item-row"><span>${f.emoji} ${esc(f.text)}</span>
+    <div class="admin-item-actions"><button onclick="deleteFact('${f.id}')">Suppr.</button></div></div>`).join("") || `<p style="color:var(--muted);">Aucune anecdote.</p>`;
+  document.getElementById("admin-content").innerHTML = `
+    <div class="admin-section">
+      <h3>Nouvelle anecdote</h3>
+      <div class="form-grid">
+        <div><label>Emoji</label><input id="ff-emoji" placeholder="💡"></div>
+        <div class="full"><label>Texte</label><input id="ff-text" placeholder="Le savais-tu ?"></div>
+      </div>
+      <div style="margin-top:16px;"><button class="btn btn-primary" onclick="saveFactAdmin()">Enregistrer</button></div>
+    </div>
+    <div class="admin-section" style="margin-top:20px;"><h3>Anecdotes</h3>${listHtml}</div>`;
+}
+function deleteFact(id){ DATA.facts = DATA.facts.filter(f=>f.id!==id); persistData(); renderAdminFacts(); }
+function saveFactAdmin(){
+  const text = document.getElementById("ff-text").value.trim();
+  if(!text) return;
+  DATA.facts.unshift({id:"f"+Date.now(), text, emoji: document.getElementById("ff-emoji").value.trim() || "💡"});
+  persistData(); renderAdminFacts();
+}
+
+/* ---- Admin: Blog ---- */
+function renderAdminBlog(){
+  const listHtml = DATA.blogPosts.map(p=>`
+    <div class="admin-item-row"><span>${esc(p.title)}</span>
+    <div class="admin-item-actions"><button onclick="deleteBlogPost('${p.id}')">Suppr.</button></div></div>`).join("") || `<p style="color:var(--muted);">Aucun billet.</p>`;
+  document.getElementById("admin-content").innerHTML = `
+    <div class="admin-section">
+      <h3>Nouveau billet de blog</h3>
+      <div class="form-grid">
+        <div class="full"><label>Titre</label><input id="bf-title"></div>
+        <div><label>Auteur</label><input id="bf-author" value="Enzo"></div>
+        <div class="full"><label>Extrait</label><textarea id="bf-excerpt" style="min-height:50px;"></textarea></div>
+        <div class="full"><label>Contenu</label><textarea id="bf-content"></textarea></div>
+      </div>
+      <div style="margin-top:16px;"><button class="btn btn-primary" onclick="saveBlogPostAdmin()">Enregistrer</button></div>
+    </div>
+    <div class="admin-section" style="margin-top:20px;"><h3>Billets (${DATA.blogPosts.length})</h3>${listHtml}</div>`;
+}
+function deleteBlogPost(id){ if(!confirm("Supprimer ce billet ?"))return; DATA.blogPosts = DATA.blogPosts.filter(p=>p.id!==id); persistData(); renderAdminBlog(); }
+function saveBlogPostAdmin(){
+  const title = document.getElementById("bf-title").value.trim();
+  if(!title){ alert("Le titre est obligatoire."); return; }
+  DATA.blogPosts.unshift({
+    id:"b"+Date.now(), title, author: document.getElementById("bf-author").value.trim() || "Enzo",
+    excerpt: document.getElementById("bf-excerpt").value.trim() || title,
+    content: document.getElementById("bf-content").value.trim(),
+    date: new Date().toISOString().slice(0,10)
+  });
+  persistData(); renderAdminBlog();
+}
+
+/* ---- Admin: Recrutement ---- */
+function renderAdminRecruitment(){
+  const r = DATA.recruitment || {};
+  document.getElementById("admin-content").innerHTML = `
+    <div class="admin-section">
+      <h3>Page recrutement</h3>
+      <div class="form-grid">
+        <div class="full"><label>Titre</label><input id="rf-title" value="${esc(r.title||'')}"></div>
+        <div class="full"><label>Texte de présentation</label><textarea id="rf-text">${esc(r.text||'')}</textarea></div>
+        <div><label>Moment du rendez-vous</label><input id="rf-time" value="${esc(r.meetingTime||'')}" placeholder="Ex : Jeudi, pause de 10h"></div>
+        <div><label>Lieu</label><input id="rf-place" value="${esc(r.meetingPlace||'')}" placeholder="Ex : Salle B12"></div>
+        <div class="full"><label>Comment s'inscrire</label><textarea id="rf-contact" style="min-height:60px;">${esc(r.contact||'')}</textarea></div>
+      </div>
+      <div style="margin-top:16px;"><button class="btn btn-primary" onclick="saveRecruitmentAdmin()">Enregistrer</button></div>
+    </div>`;
+}
+function saveRecruitmentAdmin(){
+  DATA.recruitment = {
+    title: document.getElementById("rf-title").value.trim(),
+    text: document.getElementById("rf-text").value.trim(),
+    meetingTime: document.getElementById("rf-time").value.trim(),
+    meetingPlace: document.getElementById("rf-place").value.trim(),
+    contact: document.getElementById("rf-contact").value.trim()
+  };
+  persistData(); alert("Page recrutement mise à jour."); renderAdminRecruitment();
+}
+
+/* ---- Admin: Modération ---- */
+function renderAdminModeration(){
+  const mutesEntries = Object.entries(DATA.moderation.mutes);
+  const mutesHtml = mutesEntries.map(([p,until])=>`
+    <div class="admin-item-row"><span>${esc(p)} — ${until===null?'muet indéfiniment':"muet jusqu'au "+new Date(until).toLocaleString('fr-FR')}</span>
+    <div class="admin-item-actions"><button onclick="unmuteUser('${esc(p)}');renderAdminModeration();">Démuter</button></div></div>`).join("") || `<p style="color:var(--muted);">Personne n'est mute.</p>`;
+  const bannedHtml = DATA.moderation.banned.map(p=>`
+    <div class="admin-item-row"><span>${esc(p)}</span>
+    <div class="admin-item-actions"><button onclick="unbanUser('${esc(p)}');renderAdminModeration();">Débannir</button></div></div>`).join("") || `<p style="color:var(--muted);">Personne n'est banni.</p>`;
+
+  const comHtml = DATA.comments.slice().sort((a,b)=>new Date(b.date)-new Date(a.date)).map(c=>{
+    const art = DATA.articles.find(a=>a.id===c.articleId);
+    return `<div class="admin-item-row" style="align-items:flex-start;">
+      <div>
+        <div style="font-size:0.86rem;"><b>${esc(c.pseudo)}</b> sur « ${art?esc(art.title):'article supprimé'} »</div>
+        <div style="font-size:0.84rem;color:var(--muted);">${esc(c.text)}</div>
+      </div>
+      <div class="admin-item-actions">
+        <button onclick="deleteComment('${c.id}');renderAdminModeration();">Suppr.</button>
+        <button onclick="quickSanction('${esc(c.pseudo)}')">Sanctionner</button>
+      </div>
+    </div>`;
+  }).join("") || `<p style="color:var(--muted);">Aucun commentaire.</p>`;
+
+  const chatHtml = DATA.chatMessages.slice().sort((a,b)=>new Date(b.date)-new Date(a.date)).map(m=>`
+    <div class="admin-item-row" style="align-items:flex-start;">
+      <div>
+        <div style="font-size:0.86rem;"><b>${esc(m.pseudo)}</b></div>
+        <div style="font-size:0.84rem;color:var(--muted);">${esc(m.text)}</div>
+      </div>
+      <div class="admin-item-actions">
+        <button onclick="deleteChatMessage('${m.id}');renderAdminModeration();">Suppr.</button>
+        <button onclick="quickSanction('${esc(m.pseudo)}')">Sanctionner</button>
+      </div>
+    </div>`).join("") || `<p style="color:var(--muted);">Aucun message.</p>`;
+
+  document.getElementById("admin-content").innerHTML = `
+    <div class="admin-section">
+      <h3>Sanctionner un pseudo</h3>
+      <div class="form-grid">
+        <div class="full"><label>Pseudo</label><input id="mod-pseudo" placeholder="Pseudo exact du membre"></div>
+      </div>
+      <div class="admin-row" style="margin-top:14px;flex-wrap:wrap;">
+        <button class="btn btn-ghost" onclick="modAction('mute1h')">Mute 1h</button>
+        <button class="btn btn-ghost" onclick="modAction('mute24h')">Mute 24h</button>
+        <button class="btn btn-ghost" onclick="modAction('mute7d')">Mute 7 jours</button>
+        <button class="btn btn-ghost" onclick="modAction('muteforever')">Mute indéfiniment</button>
+        <button class="btn btn-ghost" onclick="modAction('unmute')">Démuter</button>
+        <button class="btn btn-danger" onclick="modAction('ban')">Bannir du site</button>
+        <button class="btn btn-ghost" onclick="modAction('unban')">Débannir</button>
+      </div>
+    </div>
+    <div class="admin-section" style="margin-top:20px;">
+      <h3>Comptes mute (${mutesEntries.length})</h3>${mutesHtml}
+    </div>
+    <div class="admin-section" style="margin-top:20px;">
+      <h3>Comptes bannis (${DATA.moderation.banned.length})</h3>${bannedHtml}
+    </div>
+    <div class="admin-section" style="margin-top:20px;">
+      <h3>Commentaires (${DATA.comments.length})</h3>${comHtml}
+    </div>
+    <div class="admin-section" style="margin-top:20px;">
+      <h3>Messages du chat (${DATA.chatMessages.length})</h3>${chatHtml}
+    </div>`;
+}
+function quickSanction(pseudo){
+  document.getElementById("mod-pseudo").value = pseudo;
+  window.scrollTo({top: document.getElementById("mod-pseudo").offsetTop - 100, behavior:"smooth"});
+}
+function modAction(action){
+  const pseudo = document.getElementById("mod-pseudo").value.trim();
+  if(!pseudo){ alert("Indique un pseudo."); return; }
+  if(action==="mute1h") muteUser(pseudo, 60*60*1000);
+  else if(action==="mute24h") muteUser(pseudo, 24*60*60*1000);
+  else if(action==="mute7d") muteUser(pseudo, 7*24*60*60*1000);
+  else if(action==="muteforever") muteUser(pseudo, null);
+  else if(action==="unmute") unmuteUser(pseudo);
+  else if(action==="ban") { if(confirm("Bannir "+pseudo+" du site ?")) banUser(pseudo); }
+  else if(action==="unban") unbanUser(pseudo);
+  renderAdminModeration();
+}
+
+/* ---- Admin: Publier (export/import) ---- */
+function renderAdminPublish(){
+  const statusHtml = syncAvailable === true
+    ? `<div class="admin-section" style="background:#DDF3E3;border:1px solid var(--green-ok);">
+        <h3 style="color:var(--green-ok);">🟢 Synchronisation automatique active</h3>
+        <p style="font-size:0.85rem;">Tout ce que tu ajoutes apparaît automatiquement pour tout le monde en quelques secondes.</p>
+      </div>`
+    : syncAvailable === false
+    ? `<div class="admin-section" style="background:#FBDCDF;border:1px solid var(--red);">
+        <h3 style="color:var(--red);">🔴 Synchronisation indisponible</h3>
+        <p style="font-size:0.85rem;">Le site fonctionne en mode local pour l'instant (export/import manuel ci-dessous).</p>
+      </div>`
+    : `<div class="admin-section" style="background:#FCEBC7;border:1px solid #E0A800;">
+        <h3 style="color:#B4820F;">🟡 Test de connexion en cours…</h3>
+        <p style="font-size:0.85rem;">Recharge la page dans quelques secondes.</p>
+      </div>`;
+  document.getElementById("admin-content").innerHTML = `
+    ${statusHtml}
+    <div class="admin-section" style="margin-top:20px;">
+      <h3>Publier manuellement (secours)</h3>
+      <p class="io-note">Si la synchro automatique n'est pas active : clique "Exporter", copie le texte, colle-le à la place du bloc <b>SEED_DATA</b> dans le fichier HTML, puis redéploie.</p>
+      <div style="display:flex;gap:10px;margin-top:14px;">
+        <button class="btn btn-primary" onclick="exportAllData()">Exporter les données</button>
+        <button class="btn btn-ghost" onclick="document.getElementById('import-file-admin').click()">Importer un JSON</button>
+        <input type="file" id="import-file-admin" class="hidden" accept=".json,application/json" onchange="importAllData(event)">
+      </div>
+      <textarea class="io-box hidden" id="export-box-admin" readonly></textarea>
+    </div>`;
+}
+function exportAllData(){
+  const box = document.getElementById("export-box-admin");
+  box.classList.remove("hidden");
+  box.value = JSON.stringify(DATA, null, 2);
+  box.select();
+}
+function importAllData(evt){
+  const file = evt.target.files[0]; if(!file) return;
+  const reader = new FileReader();
+  reader.onload = e=>{
+    try{
+      const data = JSON.parse(e.target.result);
+      if(!data.articles || !data.journalists) throw new Error("format");
+      if(!data.blogPosts) data.blogPosts = [];
+      if(!data.recruitment) data.recruitment = {};
+      if(!data.comments) data.comments = [];
+      if(!data.ratings) data.ratings = [];
+      if(!data.chatMessages) data.chatMessages = [];
+      if(!data.moderation) data.moderation = { banned: [], mutes: {} };
+      DATA = data; persistData(); renderAdminPublish();
+      alert("Import réussi.");
+    }catch(err){ alert("Fichier JSON invalide."); }
+  };
+  reader.readAsText(file);
+}
+
+/* ============================================================
+   MAIN RENDER DISPATCH
+   ============================================================ */
+function render(){
+  if(account && isBanned(account.pseudo)){
+    account = null; persistAccount();
+    alert("Ton compte a été banni du site.");
+  }
+  document.getElementById("art-count").textContent = DATA.articles.length;
+  renderNav();
+  renderAvatarBtn();
+  renderAccountPanel();
+  if(state.page==="home") renderHome();
+  else if(state.page==="journal") renderJournal();
+  else if(state.page==="rubrique") renderRubrique();
+  else if(state.page==="article") renderArticle();
+  else if(state.page==="journalistes") renderJournalistes();
+  else if(state.page==="profile") renderProfile();
+  else if(state.page==="quiz") renderQuiz();
+  else if(state.page==="savais-tu") renderSavaisTu();
+  else if(state.page==="magazine") renderMagazine();
+  else if(state.page==="blog") renderBlog();
+  else if(state.page==="blogpost") renderBlogPost();
+  else if(state.page==="chat") renderChat();
+  else if(state.page==="recrutement") renderRecruitment();
+  else if(state.page==="admin") renderAdmin();
+}
+
+render();
+</script>
+</body>
+</html>
